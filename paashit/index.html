@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missie Paashit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --bg:#0f0d24; --bg2:#1a1640; --card:#221d52; --card2:#2b2565; --line:#3d3685;
+  --txt:#f4f2ff; --mut:#b9b3e6; --cyan:#33d6ff; --pink:#ff5fd2; --yel:#ffd23f; --grn:#3ddc84; --org:#ff8a4c; --red:#ff5a6e;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Nunito,Calibri,Arial,sans-serif;background:radial-gradient(1200px 700px at 10% -10%,#3a1f73 0%,transparent 60%),radial-gradient(900px 600px at 110% 10%,#0d4a6b 0%,transparent 55%),var(--bg);color:var(--txt);min-height:100vh;font-size:18px;line-height:1.45}
+h1,h2,h3,.fred{font-family:Fredoka,Nunito,sans-serif;font-weight:600;letter-spacing:.2px}
+h1{font-size:40px;margin:.2em 0}
+h2{font-size:30px;margin:.2em 0 .4em}
+h3{font-size:22px;margin:.2em 0 .4em}
+a{color:var(--cyan)}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 18px 80px}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(15,13,36,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1060px;margin:0 auto;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.logo{font-family:Fredoka;font-weight:700;font-size:22px;cursor:pointer;white-space:nowrap}
+.logo span{color:var(--yel)}
+.stats{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;font-size:16px;white-space:nowrap}
+.pill.bill{color:var(--yel)} .pill.xp{color:var(--cyan)}
+/* cards & buttons */
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:22px;margin:16px 0;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:13px 22px;font:800 18px Nunito,sans-serif;cursor:pointer;background:var(--cyan);color:#06122a;text-decoration:none;transition:transform .08s}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:translateY(1px)}
+.btn.pink{background:var(--pink);color:#2a0620}.btn.yel{background:var(--yel);color:#2a2000}.btn.grn{background:var(--grn);color:#062a14}
+.btn.ghost{background:transparent;color:var(--txt);border:2px solid var(--line)}
+.btn.sm{padding:8px 14px;font-size:15px;border-radius:11px}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.mut{color:var(--mut)}
+.small{font-size:15px}
+input[type=text],input[type=url],input[type=number],textarea,select{width:100%;background:#120f2e;border:2px solid var(--line);color:var(--txt);border-radius:12px;padding:12px 14px;font:600 18px Nunito,sans-serif}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--cyan)}
+label.lbl{display:block;font-weight:800;margin:14px 0 6px}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chip{border:2px solid var(--line);background:#16123a;color:var(--txt);border-radius:999px;padding:8px 14px;font:700 16px Nunito;cursor:pointer}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#2a0620}
+.chip.add:hover{border-color:var(--cyan)}
+/* map */
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.lvl{position:relative;border-radius:22px;padding:22px;cursor:pointer;border:2px solid transparent;min-height:230px;display:flex;flex-direction:column}
+.lvl:hover{border-color:#fff3}
+.lvl .ico{font-size:52px;line-height:1}
+.lvl h3{font-size:26px;margin:.3em 0 .1em}
+.lvl .bar{height:12px;background:#0006;border-radius:9px;overflow:hidden;margin-top:auto}
+.lvl .bar i{display:block;height:100%;background:#fff;border-radius:9px}
+.l1{background:linear-gradient(135deg,#2a63ff,#33d6ff)} .l2{background:linear-gradient(135deg,#a02cff,#ff5fd2)} .l3{background:linear-gradient(135deg,#ff6a3d,#ffd23f);color:#2a1500}
+.l3 .bar{background:#0002}.l3 .bar i{background:#2a1500}
+/* missions list */
+.mis{display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin:10px 0;cursor:pointer}
+.mis:hover{border-color:var(--cyan)}
+.mis .num{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:700 22px Fredoka;background:var(--card2);flex:none}
+.mis.done .num{background:var(--grn);color:#062a14}
+.mis .t{font-weight:800;font-size:20px}
+.mis .go{margin-left:auto;font-size:26px}
+/* PREP */
+.prep{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:760px){.prep{grid-template-columns:repeat(2,1fr)}}
+.flip{perspective:900px;height:200px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:14px;text-align:center}
+.flip .f{font:700 76px Fredoka}
+.flip .f small{font:800 17px Nunito;display:block;margin-top:2px}
+.flip .b{transform:rotateY(180deg);font-size:16px;background:#fff;color:#1b1640;text-align:left;align-items:flex-start}
+.cP1{background:#2a63ff}.cR{background:#a02cff}.cE{background:#ff5fd2;color:#2a0620}.cP2{background:#ffb020;color:#2a1500}
+.tag{display:inline-block;border-radius:8px;padding:1px 8px;font-weight:800;font-size:14px;margin-right:4px}
+/* meter */
+.meter{display:flex;gap:8px;margin:10px 0}
+.meter div{flex:1;text-align:center;padding:8px 4px;border-radius:12px;font:700 18px Fredoka;background:#16123a;border:2px dashed var(--line);color:var(--mut)}
+.meter div.ok{border-style:solid;color:#fff}
+.meter .ok.m1{background:#2a63ff;border-color:#2a63ff}.meter .ok.m2{background:#a02cff;border-color:#a02cff}.meter .ok.m3{background:#ff5fd2;border-color:#ff5fd2;color:#2a0620}.meter .ok.m4{background:#ffb020;border-color:#ffb020;color:#2a1500}
+.preview{white-space:pre-wrap;background:#fff;color:#1b1640;border-radius:14px;padding:16px;font-size:18px;min-height:80px}
+.note{border-radius:14px;padding:12px 16px;background:#33d6ff1a;border:1px solid #33d6ff55;margin:12px 0}
+.note.warn{background:#ffd23f1a;border-color:#ffd23f66}
+.note.bad{background:#ff5a6e1f;border-color:#ff5a6e88}
+.note.good{background:#3ddc841a;border-color:#3ddc8488}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:14px 14px 14px 66px;margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.steps li:before{content:counter(s);position:absolute;left:14px;top:12px;width:38px;height:38px;border-radius:50%;background:var(--yel);color:#2a2000;font:700 20px Fredoka;display:grid;place-items:center}
+.steps li.ok:before{content:"✓";background:var(--grn);color:#062a14}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#16123a;margin:8px 0;cursor:pointer;border:2px solid transparent}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--grn);margin-top:2px}
+.check.on{border-color:var(--grn)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:#16123a;color:var(--txt);font:700 18px Nunito;cursor:pointer}
+.opt:hover{border-color:var(--cyan)}
+.opt.right{background:#3ddc8433;border-color:var(--grn)}
+.opt.wrong{background:#ff5a6e33;border-color:var(--red)}
+.big{font-size:22px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--grn);color:#062a14;font:800 19px Nunito;padding:14px 24px;border-radius:16px;box-shadow:0 10px 40px #0008;transition:transform .3s;z-index:100;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#ffd23f22;border:1px solid #ffd23f88;border-radius:999px;padding:4px 12px;margin:3px;font-weight:800}
+.back{cursor:pointer;color:var(--mut);font-weight:800;display:inline-block;margin:8px 0}
+.back:hover{color:var(--txt)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--card2)}
+.rub td.lv{cursor:pointer}
+.rub td.lv:hover{background:#33d6ff22}
+.rub td.lv.on{background:#3ddc8444;outline:2px solid var(--grn)}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:90;padding:16px}
+.modal.show{display:flex}
+.modal .card{max-width:640px;width:100%;max-height:90vh;overflow:auto}
+.hl{background:var(--red);color:#fff;border-radius:4px;padding:0 3px}
+.foot{margin-top:40px;text-align:center;color:var(--mut);font-size:15px}
+.foot a{color:var(--mut);cursor:pointer}
+.avatars{display:flex;gap:10px;flex-wrap:wrap}
+.av{font-size:38px;width:66px;height:66px;border-radius:18px;display:grid;place-items:center;background:#16123a;border:2px solid var(--line);cursor:pointer}
+.av.on{border-color:var(--yel);background:#ffd23f22}
+.stage{text-align:center;padding:30px 10px}
+.stage .nr{font:700 120px Fredoka;line-height:1;color:var(--yel)}
+.stage .ti{font:700 46px Fredoka;margin:10px 0}
+.timer{font:700 64px Fredoka;color:var(--cyan)}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:16px;margin:30px 0}
+.podium div{width:220px;border-radius:18px 18px 0 0;text-align:center;padding:16px;font-weight:800}
+.podium>div{display:flex;flex-direction:column;justify-content:flex-end}
+.p1{min-height:350px;background:linear-gradient(#ffd23f,#e0a800);color:#2a2000}.p2{min-height:300px;background:linear-gradient(#e3e6f0,#a9afc4);color:#1b1640}.p3{min-height:260px;background:linear-gradient(#ff9a5c,#c8642a);color:#2a1000}
+.podium .m{font-size:48px}
+.confetti{position:fixed;top:-20px;font-size:26px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.hide{display:none!important}
+.qr{background:#fff;padding:14px;border-radius:14px;display:inline-block}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.tabs .chip{font-size:17px}
+
+.dc-flow{display:flex;align-items:stretch;gap:6px;margin:16px 0;flex-wrap:wrap}
+.dc-step{flex:1 1 130px;background:#16123a;border:2px solid var(--line);border-radius:16px;padding:12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px}
+.dc-step b{font-size:17px}.dc-step span{color:var(--mut)}
+.dc-big{flex:1.6 1 200px;border-color:var(--cyan)}
+.dc-ico{font-size:44px;line-height:1.2}
+.dc-arrow{flex:0 0 34px;position:relative;align-self:center;height:6px;background:linear-gradient(90deg,var(--line),var(--cyan));border-radius:3px}
+.dc-arrow:after{content:"";position:absolute;right:-4px;top:-6px;border:9px solid transparent;border-left-color:var(--cyan);border-right:0}
+.dc-dot{position:absolute;top:-3px;left:0;width:12px;height:12px;border-radius:50%;background:var(--yel);animation:dcmove 1.4s linear infinite}
+@keyframes dcmove{to{left:calc(100% - 8px)}}
+.dc-led{animation:dcblink 1.5s infinite}
+@keyframes dcblink{50%{opacity:.15}}
+.dc-pulse{animation:dcpulse 1.6s ease-in-out infinite}
+@keyframes dcpulse{50%{transform:scale(1.12)}}
+.dc-back{text-align:center;margin:4px 0 12px;color:var(--mut);font-size:16px}
+@media(max-width:760px){.dc-flow{flex-direction:column}.dc-step,.dc-big{flex:none}.dc-arrow{flex:0 0 26px;width:6px;height:26px;align-self:center;background:linear-gradient(var(--line),var(--cyan))}.dc-arrow:after{right:-6px;top:auto;bottom:-8px;border:9px solid transparent;border-top-color:var(--cyan);border-bottom:0}.dc-dot{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <div class="logo" onclick="go('kaart')">🐣🎵 Missie <span>Paashit</span></div>
+  <div class="stats" id="stats"></div>
+</div></div>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="card" id="modalc"></div></div>
+
+<script>
+/* ============ INSTELLINGEN (leerkracht kan deze aanpassen) ============ */
+const COPILOT_URL = "https://m365.cloud.microsoft/chat";   // Copilot met schoolaccount
+const KLAS_OPEN = false;   // false = alleen leerkracht kan binnen (met de leerkrachtcode). Zet op true als de leerlingen mogen starten.
+const SUNO_URL = "https://suno.com/create";
+const FORMS_URL = "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=wH3qjxKF_Eq-VW1TfMsk0dTXxUbVzpNFlRWpZdO0ecpUOEtRTVFMNFZSRk1LQ1RBT0tFVkNRT1FYMy4u";   // link van het Forms-formulier "Codes inleveren" (leerkracht stuurt de link door)
+const STEMPELHASH = 217120531;   // versleutelde leerkrachtcode (niet zichtbaar voor leerlingen)
+const codeHash=t=>{let x=5381;for(const c of t)x=(Math.imul(x,33)^c.charCodeAt(0))>>>0;return x};
+/* ===================================================================== */
+
+const KEY = "missiePaashit_v1";
+const HKEY = "missiePaashit_hitparade_v1";
+const RKEY = "missiePaashit_rubriek_v1";
+const fresh = () => ({band:"",names:["",""],avatar:"🐣",xp:0,bill:0,done:{},badges:[],
+  quiz:{},doc:{},oef:{p:"",r:"",e:"",par:"",read:false,topic:""},
+  ing:{thema:"",ideeen:[],taal:"Nederlands",stijl:[],sfeer:[]},
+  pr:{p:"Schrijf een lied voor de paasviering van onze school.",r:"",e:[],eExtra:"",par:"",text:"",read:false,edited:false},
+  log:[],lyrics:"",vervolg:"",vcheck:[false,false],checks:[],stempel:false,final:"",
+  suno:{genre:[],stem:[],sfeer:[],instr:[],tempo:""},title:"",link:"",cover:"",zelf:{}});
+let S; try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=fresh()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} stats()}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+function toast(t,color){const el=$("toast");el.textContent=t;el.style.background=color||"var(--grn)";el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2600)}
+function confetti(n=40){const em=["🎉","🎵","🐣","⭐","🎶","🌷","✨"];for(let i=0;i<n;i++){const d=document.createElement("div");d.className="confetti";d.textContent=em[i%em.length];d.style.left=Math.random()*100+"vw";d.style.animationDuration=(2+Math.random()*2.5)+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast("Gekopieerd! Nu plakken met Ctrl + V 📋")}catch(e){openModal(`<h3>Kopiëren lukte niet automatisch</h3><p>Selecteer de tekst hieronder, druk <b>Ctrl + C</b> en daarna plakken met <b>Ctrl + V</b>.</p><textarea style="min-height:220px" onfocus="this.select()">${esc(t)}</textarea><p><button class="btn" onclick="closeModal()">Sluiten</button></p>`)}}
+function openModal(h){$("modalc").innerHTML=h;$("modal").classList.add("show")}
+function closeModal(){$("modal").classList.remove("show")}
+function addXP(n,why){S.xp+=n;save();toast(`+${n} XP ${why||""} ⭐`)}
+function finish(id,xp,badge){if(!S.done[id]){S.done[id]=true;S.xp+=xp;if(badge&&!S.badges.includes(badge))S.badges.push(badge);save();confetti(30);toast(`Missie voltooid! +${xp} XP ${badge?"· badge: "+badge:""}`)}}
+function pay(amount,text,kind){S.bill+=amount;S.log.push({kind,text,amount,t:new Date().toLocaleTimeString("nl-BE",{hour:"2-digit",minute:"2-digit"})});save();
+  toast(amount===0?"Perfecte prompt: gratis! 🤑":amount===10?"Goede prompt: €10 op de rekening":"Slechte prompt: €25 op de rekening 😬",amount===0?"var(--grn)":amount===10?"var(--yel)":"var(--red)")}
+function stats(){$("stats").innerHTML=S.band?`<span class="pill">${esc(S.avatar)} ${esc(S.band)}</span><span class="pill xp">⭐ ${S.xp} XP</span><span class="pill bill" title="Hoe lager, hoe beter">💶 Rekening €${S.bill}</span><span class="pill" title="Badges">🏅 ${S.badges.length}</span>`:""}
+
+/* ============ ROUTING ============ */
+const views={};
+function go(v){location.hash=v;}
+let LASTV="";
+let TEACH=false;try{TEACH=sessionStorage.getItem("mp_t")==="1"}catch(e){}
+function unlockT(){const el=$("tpw");if(codeHash(el.value.trim().toUpperCase())===STEMPELHASH){TEACH=true;try{sessionStorage.setItem("mp_t","1")}catch(e){}render()}else{el.value="";toast("Foute code","var(--red)")}}
+views.binnenkort=()=>`<div class="card" style="max-width:620px;margin:50px auto;text-align:center;padding:36px"><div style="font-size:80px">🐣🔒</div><h1>Missie <span style="color:var(--yel)">Paashit</span></h1><p class="big">Komt eraan! Je leerkracht opent deze opdracht binnenkort.</p>
+<details style="margin-top:26px"><summary class="mut small" style="cursor:pointer">👩‍🏫 Leerkracht</summary><div class="row" style="justify-content:center;margin-top:12px"><input type="password" id="tpw" autocomplete="off" placeholder="•••••" style="max-width:220px" onkeydown="if(event.key==='Enter')unlockT()"><button class="btn yel" onclick="unlockT()">Openen</button></div></details></div>`;
+views.slot=()=>`<div class="card" style="max-width:520px;margin:40px auto;text-align:center"><div style="font-size:60px">🔒</div><h2>Alleen voor de leerkracht</h2><p class="mut">Typ je leerkrachtcode.</p><div class="row" style="justify-content:center"><input type="password" id="tpw" autocomplete="off" placeholder="•••••" style="max-width:220px" onkeydown="if(event.key==='Enter')unlockT()"><button class="btn yel" onclick="unlockT()">Openen</button></div><p style="margin-top:18px"><a style="cursor:pointer" onclick="go('kaart')">← Terug</a></p></div>`;
+function render(){let v=(location.hash||"").slice(1)||(S.band?"kaart":"start");if(!KLAS_OPEN&&!TEACH)v="binnenkort";else if((v==="leerkracht"||v==="hitparade")&&!TEACH)v="slot";const f=views[v]||views[S.band?"kaart":"start"];const y=window.scrollY;$("app").innerHTML=f();if(v!==LASTV){window.scrollTo(0,0)}else{window.scrollTo(0,y)}LASTV=v;stats();if(f.after)f.after()}
+window.addEventListener("hashchange",render);
+const back=(to="kaart",t="← Terug naar de kaart")=>`<span class="back" onclick="go('${to}')">${t}</span>`;
+const foot=()=>`<div class="foot">Bewaar jullie werk: <a onclick="saveCode()">💾 bewaarcode maken</a> · <a onclick="loadCode()">📂 bewaarcode laden</a> · <a onclick="go('leerkracht')">👩‍🏫 leerkracht</a></div>`;
+
+/* ============ BEWAARCODE ============ */
+function saveCode(){const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));openModal(`<h3>💾 Jullie bewaarcode</h3><p>Werken jullie volgende les op een andere computer? Kopieer deze code en stuur hem naar jezelf (bv. in Teams-chat of mail). Volgende les: <b>bewaarcode laden</b>.</p><textarea style="min-height:160px" readonly onfocus="this.select()">${code}</textarea><div class="row" style="margin-top:12px"><button class="btn" onclick="copy(\`${code}\`)">📋 Kopieer code</button><button class="btn ghost" onclick="closeModal()">Sluiten</button></div>`)}
+function loadCode(){openModal(`<h3>📂 Bewaarcode laden</h3><p>Plak hier jullie bewaarcode (Ctrl + V).</p><textarea id="lc" style="min-height:160px"></textarea><div class="row" style="margin-top:12px"><button class="btn grn" onclick="doLoad()">Laden</button><button class="btn ghost" onclick="closeModal()">Annuleren</button></div>`)}
+function doLoad(){try{const o=JSON.parse(decodeURIComponent(escape(atob($("lc").value.trim()))));S=Object.assign(fresh(),o);save();closeModal();toast("Welkom terug, "+S.band+"!");go("kaart");render()}catch(e){toast("Die code klopt niet. Kopieer hem opnieuw.","var(--red)")}}
+
+/* ============ START ============ */
+const AV=["🐣","🐰","🎸","🎤","🎧","🥁","🦄","🔥","🌷","⚡","🐥","🎹"];
+views.start=()=>`
+<div class="card" style="text-align:center;padding:34px">
+  <div style="font-size:70px">🐣🎵</div>
+  <h1>Missie <span style="color:var(--yel)">Paashit</span></h1>
+  <p class="big">Jullie worden in 3 lessen een <b>AI-songteam</b>.<br>Jullie leren de AI perfect aansturen, schrijven een lied voor de paasviering en maken er echte muziek van.</p>
+  <p class="big">🏆 De <b>top 3</b> van de klas gaat naar de speelplaats. Daar stemt de hele school.<br>Het winnende lied klinkt in de <b>paasviering</b>!</p>
+</div>
+<div class="card">
+  <h2>1. Kies jullie bandnaam</h2>
+  <input type="text" id="band" maxlength="30" placeholder="bv. De Paashazen, Team Lente, ..." value="${esc(S.band)}">
+  <h2 style="margin-top:22px">2. Wie zit in de band?</h2>
+  <div class="grid g2"><input type="text" id="n1" placeholder="Voornaam leerling 1" value="${esc(S.names[0])}"><input type="text" id="n2" placeholder="Voornaam leerling 2" value="${esc(S.names[1])}"></div>
+  <h2 style="margin-top:22px">3. Kies jullie logo</h2>
+  <div class="avatars">${AV.map(a=>`<div class="av ${S.avatar===a?"on":""}" onclick="S.avatar='${a}';document.querySelectorAll('.av').forEach(x=>x.classList.remove('on'));this.classList.add('on')">${a}</div>`).join("")}</div>
+  <div class="row" style="margin-top:24px"><button class="btn yel big" onclick="startGame()">🚀 Start de missie</button><button class="btn ghost" onclick="loadCode()">📂 We hebben een bewaarcode</button></div>
+</div>${foot()}`;
+function startGame(){const b=$("band").value.trim();if(!b){toast("Vul eerst een bandnaam in 🙂","var(--org)");return}S.band=b;S.names=[$("n1").value.trim(),$("n2").value.trim()];save();confetti();go("kaart")}
+
+/* ============ KAART ============ */
+const M={les1:["m1","m2","m3","m4"],les2:["m5","m6","m7","m8"],les3:["m9","m10","m11","m12"]};
+const pct=l=>Math.round(M[l].filter(m=>S.done[m]).length/M[l].length*100);
+views.kaart=()=>`
+<h1>Hallo ${esc(S.avatar)} ${esc(S.band)}!</h1>
+<p class="big mut">Kies jullie les. Werk de missies van boven naar onder af.</p>
+<div class="note warn">👥 <b>Duo-regel:</b> één persoon <b>typt</b> ⌨️, de andere is de <b>checker</b> 🔍 (leest mee en verbetert). Wissel na elke missie!</div>
+<div class="map">
+  <div class="lvl l1" onclick="go('les1')"><div class="ico">🧠</div><h3>Les 1 · Prompt-pro</h3><div>Leer de AI perfect aansturen met de PREP-methode.</div><div style="margin:12px 0 8px;font-weight:800">${pct("les1")}% klaar</div><div class="bar"><i style="width:${pct("les1")}%"></i></div></div>
+  <div class="lvl l2" onclick="go('les2')"><div class="ico">✍️</div><h3>Les 2 · Songschrijvers</h3><div>Laat Copilot jullie paaslied schrijven en maak het beter.</div><div style="margin:12px 0 8px;font-weight:800">${pct("les2")}% klaar</div><div class="bar"><i style="width:${pct("les2")}%"></i></div></div>
+  <div class="lvl l3" onclick="go('les3')"><div class="ico">🎧</div><h3>Les 3 · Producers</h3><div>Maak echte muziek met Suno en lever jullie hit in.</div><div style="margin:12px 0 8px;font-weight:800">${pct("les3")}% klaar</div><div class="bar"><i style="width:${pct("les3")}%"></i></div></div>
+</div>
+<div class="card"><h3>🏅 Jullie badges</h3>${S.badges.length?S.badges.map(b=>`<span class="badge">${b}</span>`).join(""):`<span class="mut">Nog geen badges. Voltooi missies om ze te verdienen!</span>`}
+<h3 style="margin-top:18px">💶 Jullie prompt-rekening: €${S.bill}</h3>
+<p class="mut small">Elke prompt die je naar de AI stuurt kost geld (en echt ook energie en water voor de computers van de AI). <b>Perfecte prompt = €0 · goede prompt = €10 · slechte prompt = €25.</b> Het team met de laagste rekening is de echte prompt-pro!</p>
+${S.log.length?`<table><tr><th>Tijd</th><th>Soort</th><th>Prompt</th><th>Prijs</th></tr>${S.log.map(l=>`<tr><td>${l.t}</td><td>${esc(l.kind)}</td><td class="small">${esc(l.text).slice(0,140)}${l.text.length>140?"…":""}</td><td><b>€${l.amount}</b></td></tr>`).join("")}</table>`:""}
+</div>${foot()}`;
+
+const misRow=(id,n,t,sub)=>`<div class="mis ${S.done[id]?"done":""}" onclick="go('${id}')"><div class="num">${S.done[id]?"✓":n}</div><div><div class="t">${t}</div><div class="mut small">${sub}</div></div><div class="go">›</div></div>`;
+views.les1=()=>`${back()}<h1>🧠 Les 1 · Prompt-pro</h1><p class="big mut">Na deze les kunnen jullie een prompt schrijven waar de AI niet omheen kan.</p>
+${misRow("m1",1,"Wat is een prompt?","Uitleg · oortjes-opdracht (3 beurten) · quiz")}
+${misRow("m2",2,"Het PREP-geheim","Uitleg · speurneus: 5 prompts ontleden")}
+${misRow("m3",3,"Prompt-dokter 🩺","Vind wat er mis is met slechte prompts")}
+${misRow("m4",4,"Proefrit in Copilot 🚗","Schrijf je eerste PREP-prompt en test hem")}
+<div class="note">✅ Klaar met les 1? Maak een <a onclick="saveCode()" style="cursor:pointer">💾 bewaarcode</a> als jullie volgende les op een andere computer werken.</div>${foot()}`;
+views.les2=()=>`${back()}<h1>✍️ Les 2 · Songschrijvers</h1><p class="big mut">Nu wordt het echt: jullie paaslied!</p>
+${misRow("m5",5,"Kies jullie ingrediënten 🍳","Thema, taal, stijl en sfeer")}
+${misRow("m6",6,"Bouw jullie PREP-prompt 🧱","De belangrijkste prompt van het project")}
+${misRow("m7",7,"Bijsturen als een pro 🔧","Maak het lied beter met een vervolgprompt")}
+${misRow("m8",8,"Nette-taal-check ✅","Is jullie lied klaar voor de viering?")}${foot()}`;
+views.les3=()=>`${back()}<h1>🎧 Les 3 · Producers</h1><p class="big mut">Van tekst naar echte muziek.</p>
+${misRow("m9",9,"De Suno-studio 🎛️","Maak jullie lied in 7 stappen")}
+${misRow("m10",10,"Kies jullie hit 🎯","Beluister, kies de beste versie en deel de link")}
+${misRow("m11",11,"Inleveren 📨","Stuur jullie inzendcode naar je leerkracht")}
+${misRow("m12",12,"Stemmen 🗳️","Kies je top 3 van de klas (pas als de leerkracht het zegt)")}
+<div class="mis" onclick="go('bonus')"><div class="num">🎨</div><div><div class="t">Bonusmissie: albumcover</div><div class="mut small">Snel klaar? Laat Copilot een hoes tekenen</div></div><div class="go">›</div></div>
+<div class="card"><h3>🏆 Daarna: de Hitparade</h3><p>Jullie leerkracht speelt alle liedjes af. Iedereen stemt op zijn <b>top 3</b> (niet op je eigen lied!). De 3 winnaars gaan naar de speelplaats en de hele school stemt.</p></div>${foot()}`;
+
+/* ============ M1 UITLEG + OORTJES + QUIZ ============ */
+const QUIZ=[
+ {q:"Wat is een prompt?",o:["Een soort computervirus","De opdracht of vraag die je aan de AI geeft","Een app om muziek te maken"],a:1,u:"Een prompt is de informatie die je geeft om een computer te laten doen wat jij wil."},
+ {q:"Je zoekt oortjes. Welke zoekopdracht geeft het beste resultaat?",o:["oortjes","goede oortjes kopen?","draadloze zwarte sportoortjes met noise cancelling, onder €150"],a:2,u:"Hoe specifieker, hoe beter het resultaat. Dat geldt ook voor Copilot!"},
+ {q:"Waarom lees je je prompt na voor je hem verstuurt?",o:["Fouten maken het antwoord van de AI slechter","De AI wordt boos van fouten","Dat hoeft niet, de AI snapt alles"],a:0,u:"Spelfouten en vage zinnen = een slechter antwoord. En opnieuw vragen kost geld en energie."},
+ {q:"Welke vraag is het beste voor een AI?",o:["Kan je een lied schrijven?","Schrijf een vrolijk lied van 3 strofen over de lente.","Lied?"],a:1,u:"Vermijd ja/nee-vragen. Zeg precies wat je wil."},
+ {q:"Team A heeft 1 prompt nodig voor een goed antwoord. Team B heeft er 3 nodig. Wie is beter voor het milieu?",o:["Team A","Team B","Dat maakt niets uit"],a:0,u:"Elke prompt kost stroom en water. 1 goede prompt is beter dan 3 halve."}];
+const OOR_MAX=3;
+const norm=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const KLEUREN="rood|rode|roze|blauw|groen|geel|gele|oranje|paars|lila|zwart|wit|witte|grijs|grijze|bruin|beige|turquoise|turkoois|goud|zilver|mint|bordeaux|magenta|violet|crème|creme|kaki|koraal|zalm|lichtblauw|donkerblauw|black|white|blue|red|pink|purple|green|yellow";
+const OOR=[
+ {k:"prod",ico:"🎧",n:"Wat je zoekt",re:/oortje|oordop|earbud|koptelefoon|hoofdtelefoon|in-?ear|headphone|airpod|buds|headset/,
+  mis:"Copilot weet niet <b>wat</b> jullie zoeken. Schrijf dat het om <b>oortjes</b> gaat."},
+ {k:"geld",ico:"💶",n:"Budget",re:/100|honderd/,
+  mis:"Jullie hebben <b>€100</b> van de Sint gekregen. Dat staat niet in jullie prompt. Zonder budget krijg je misschien oortjes van €300!"},
+ {k:"vast",ico:"🧲",n:"Blijven zitten",re:/vall|valt|uitval|uit (je|mijn|onze|m'n|de) oren|blijv|blijft|vast|stevig|oorhaak|haakje|sport|verlie|niet kwijt|goed (zitten|passen)|pass?en goed|past goed|goede pasvorm/,
+  mis:"De oortjes mogen <b>niet uit je oren vallen</b>. Dat staat niet in jullie prompt."},
+ {k:"ruis",ico:"🔇",n:"Geen omgevingsgeluid",re:/noise|ruis|omgeving|buitengeluid|geluid(en)? van buiten|geluid(en)? rond|anc|geluidsdemp|isoler|afsluit|niet (meer )?horen|focus|alleen (mijn|onze|de|je) muziek|enkel (mijn|onze|de|je) muziek/,
+  mis:"Jullie willen <b>enkel jullie muziek horen</b> en niet wat er rondom gebeurt. Dat staat niet in jullie prompt. (Tip: dit heet <i>noise cancelling</i>.)"},
+ {k:"kleur",ico:"🎨",n:"Kleur",re:new RegExp(KLEUREN),
+  mis:"De <b>kleur</b> ontbreekt."},
+ {k:"doe",ico:"👉",n:"Wat Copilot moet doen",re:/zoek|geef|toon|vind|raad|aanra|tip|advies|welke|vergelijk|lijst|kopen|koop|bestel|webshop|online|link|help/,
+  mis:"Zeg duidelijk <b>wat Copilot moet doen</b>. Bv. “Geef 3 oortjes die ik online kan kopen.”"}];
+function oorCheck(t){const n=norm(t);const miss=OOR.filter(o=>!o.re.test(n)).map(o=>o.k);const extra=[];
+ if(miss.includes("kleur")&&/lievelingskleur|favoriete kleur/.test(n))extra.push("Copilot weet niet wat jullie lievelingskleur is! Schrijf de <b>kleur zelf</b>, bv. blauw.");
+ if(/^\s*(kan|kun|kunt|heb|weet|ken|bestaa?t|zijn er|is er)\b/.test(n))extra.push("Jullie prompt begint als een <b>ja/nee-vraag</b>. Copilot kan dan gewoon “ja” zeggen. Schrijf liever een opdracht: “Geef…”, “Zoek…”.");
+ if(t.trim().split(/\s+/).length<8)extra.push("Jullie prompt is wel heel kort. Geef meer details.");
+ return {miss,extra}}
+const oorPrice=m=>m===0?0:m<=2?10:25;
+views.m1=()=>{S.m1=S.m1||{tries:[],read:false,draft:""};const T=S.m1.tries;const ok=T.some(x=>!x.miss.length);const over=ok||T.length>=OOR_MAX;const cost=T.reduce((a,x)=>a+x.price,0);
+const quizDone=QUIZ.every((q,i)=>S.quiz[i]!==undefined);
+return `${back("les1","← Terug naar les 1")}<h1>Missie 1 · Wat is een prompt?</h1>
+
+<div class="card"><h2>💬 Stap 1 · Wat is een prompt?</h2>
+<p class="big">Een <b>prompt</b> is de opdracht of vraag die je typt voor een AI zoals <b>Copilot</b>.</p>
+<div class="grid g3" style="margin:14px 0">
+<div class="note" style="margin:0">🤖 <b>De AI kan niet in je hoofd kijken.</b><br>Hij weet alleen wat jij typt.</div>
+<div class="note" style="margin:0">🎯 <b>Hoe meer details, hoe beter.</b><br>Zeg precies wat je wil.</div>
+<div class="note bad" style="margin:0">🗑️ <b>Slechte prompt = slecht antwoord.</b><br>Dan moet je opnieuw vragen.</div></div>
+<div class="grid g2"><div><b>❌ Vaag:</b><div class="preview">Geef een recept.</div></div><div><b>✅ Duidelijk:</b><div class="preview">Geef een makkelijk recept voor pannenkoeken voor 4 personen. Ik heb geen mixer.</div></div></div></div>
+
+<div class="card"><h2>🎧 Stap 2 · De opdracht</h2>
+<div class="note warn big" style="line-height:1.6">😩 Jullie oortjes zijn <b>stuk</b>.<br>
+🎅 Van de Sint kregen jullie <b>€100</b>. Daarmee willen jullie <b>online</b> nieuwe oortjes kopen.<br>
+🧲 Ze mogen <b>niet uit je oren vallen</b>, want dan ben je ze zo kwijt.<br>
+🔇 Je wil <b>alleen je muziek horen</b>, niet wat er rondom je gebeurt.<br>
+🎨 Liefst in jullie <b>lievelingskleur</b>.</div>
+<p class="big">Schrijf een prompt voor Copilot die <b>alles</b> uit deze situatie bevat. Jullie hebben <b>maximaal ${OOR_MAX} beurten</b>. Elke beurt kost geld: perfect = €0 · goed = €10 · slecht = €25.</p>
+<div class="row" style="font-size:30px;gap:6px;margin:4px 0 10px">${Array.from({length:OOR_MAX},(_,i)=>`<span title="Beurt ${i+1}" style="opacity:${i<T.length?.25:1}">🎟️</span>`).join("")}<span class="small mut" style="align-self:center;margin-left:8px">nog ${OOR_MAX-T.length} beurt(en)</span></div>
+${T.map((x,i)=>`<div class="card" style="margin:10px 0;background:#16123a"><div class="row"><b>Beurt ${i+1}</b><span style="margin-left:auto;font-weight:800;color:${x.price===0?"var(--grn)":x.price===10?"var(--yel)":"var(--red)"}">€${x.price}</span></div>
+<div class="preview small" style="margin:8px 0">${esc(x.text)}</div>
+<div class="chips">${OOR.map(o=>`<span class="chip" style="cursor:default;${x.miss.includes(o.k)?"opacity:.45;text-decoration:line-through":"background:var(--grn);border-color:var(--grn);color:#062a14"}">${o.ico} ${o.n}</span>`).join("")}</div>
+${x.miss.length?`<div class="note bad"><b>Dit stond in de situatie, maar niet in jullie prompt:</b><ul style="margin:6px 0 0;padding-left:22px">${x.miss.map(k=>`<li>${OOR.find(o=>o.k===k).mis}</li>`).join("")}</ul></div>`:`<div class="note good big">🎉 Perfecte prompt! Alles uit de situatie staat erin.</div>`}
+${x.extra.length?`<div class="note warn">${x.extra.map(e=>"💡 "+e).join("<br>")}</div>`:""}</div>`).join("")}
+${over?"":`<label class="lbl">✍️ Beurt ${T.length+1}: jullie prompt</label>
+<textarea id="oorp" placeholder="Typ hier jullie prompt voor Copilot…" oninput="S.m1.draft=this.value;save()">${esc(S.m1.draft||(T.length?T[T.length-1].text:""))}</textarea>
+<label class="check ${S.m1.read?"on":""}"><input type="checkbox" ${S.m1.read?"checked":""} onchange="S.m1.read=this.checked;save();render()"> 🔍 De checker heeft de prompt hardop voorgelezen en de spelling nagekeken.</label>
+<button class="btn yel big" ${S.m1.read?"":"disabled"} onclick="oorSend()">🚀 Verstuur prompt (kost 1 beurt)</button>`}
+${over&&!ok?`<div class="note warn"><b>Jullie beurten zijn op.</b> Zo had het gekund:<div class="preview" style="margin-top:8px">Zoek 3 draadloze oortjes die ik online kan kopen voor maximaal €100. Ze moeten goed blijven zitten en mogen niet uit mijn oren vallen. Ze moeten noise cancelling hebben, zodat ik alleen mijn muziek hoor. Liefst in het blauw. Geef per oortje de prijs en een link naar de webshop.</div></div>`:""}
+${over?`<div class="row"><button class="btn" onclick="copy(${ok?"S.m1.tries.find(x=>!x.miss.length).text":"S.m1.tries[S.m1.tries.length-1].text"})">📋 Kopieer ${ok?"jullie perfecte":"jullie"} prompt</button><a class="btn pink" href="${COPILOT_URL}" target="_blank" rel="noopener">🤖 Probeer hem in Copilot</a></div>`:""}</div>
+
+${over?`<div class="card"><h2>🌍 Stap 3 · Wat kostte dat?</h2>
+<p class="big">Jullie hadden <b>${T.length} prompt${T.length>1?"s":""}</b> nodig. Dat kostte <b>€${cost}</b> op jullie rekening.</p>
+<div style="font-size:40px;letter-spacing:6px;margin:6px 0">${"⚡💧".repeat(T.length)}</div>
+<p>Elke keer dat je op <b>versturen</b> klikt, gaat er een grote computer aan het werk in een <b>datacenter</b>. Die computer gebruikt <b>stroom</b> ⚡ en wordt gekoeld met <b>water</b> 💧.</p>
+<h3>🔎 Wat gebeurt er als je op versturen klikt?</h3><div class="dc-flow">
+ <div class="dc-step"><div class="dc-ico">💻</div><b>1. Jij typt</b><span>een prompt en klikt op versturen</span></div>
+ <div class="dc-arrow"><span class="dc-dot"></span></div>
+ <div class="dc-step"><div class="dc-ico">🌐</div><b>2. Internet</b><span>je vraag reist naar een datacenter, soms in een ander land</span></div>
+ <div class="dc-arrow"><span class="dc-dot"></span></div>
+ <div class="dc-step dc-big"><svg viewBox="0 0 200 120" width="100%" height="110" aria-label="Tekening van een datacenter met serverkasten">
+  <rect x="5" y="20" width="190" height="95" rx="8" fill="#2b2565" stroke="#5b52b5" stroke-width="2"/>
+  <polygon points="5,22 100,2 195,22" fill="#3d3685"/>
+  <g><rect x="18" y="35" width="22" height="70" rx="2" fill="#120f2e" stroke="#5b52b5"/><rect x="21" y="41" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.00s" cx="34" cy="44" r="1.6" fill="#3ddc84"/><rect x="21" y="51" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.17s" cx="34" cy="54" r="1.6" fill="#33d6ff"/><rect x="21" y="61" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.34s" cx="34" cy="64" r="1.6" fill="#ffd23f"/><rect x="21" y="71" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.51s" cx="34" cy="74" r="1.6" fill="#3ddc84"/><rect x="21" y="81" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.68s" cx="34" cy="84" r="1.6" fill="#33d6ff"/><rect x="21" y="91" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.85s" cx="34" cy="94" r="1.6" fill="#ffd23f"/><rect x="47" y="35" width="22" height="70" rx="2" fill="#120f2e" stroke="#5b52b5"/><rect x="50" y="41" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.30s" cx="63" cy="44" r="1.6" fill="#33d6ff"/><rect x="50" y="51" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.47s" cx="63" cy="54" r="1.6" fill="#ffd23f"/><rect x="50" y="61" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.64s" cx="63" cy="64" r="1.6" fill="#3ddc84"/><rect x="50" y="71" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.81s" cx="63" cy="74" r="1.6" fill="#33d6ff"/><rect x="50" y="81" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.98s" cx="63" cy="84" r="1.6" fill="#ffd23f"/><rect x="50" y="91" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:1.15s" cx="63" cy="94" r="1.6" fill="#3ddc84"/><rect x="76" y="35" width="22" height="70" rx="2" fill="#120f2e" stroke="#5b52b5"/><rect x="79" y="41" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.60s" cx="92" cy="44" r="1.6" fill="#ffd23f"/><rect x="79" y="51" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.77s" cx="92" cy="54" r="1.6" fill="#3ddc84"/><rect x="79" y="61" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.94s" cx="92" cy="64" r="1.6" fill="#33d6ff"/><rect x="79" y="71" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:1.11s" cx="92" cy="74" r="1.6" fill="#ffd23f"/><rect x="79" y="81" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:1.28s" cx="92" cy="84" r="1.6" fill="#3ddc84"/><rect x="79" y="91" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:1.45s" cx="92" cy="94" r="1.6" fill="#33d6ff"/><rect x="105" y="35" width="22" height="70" rx="2" fill="#120f2e" stroke="#5b52b5"/><rect x="108" y="41" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.90s" cx="121" cy="44" r="1.6" fill="#3ddc84"/><rect x="108" y="51" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:1.07s" cx="121" cy="54" r="1.6" fill="#33d6ff"/><rect x="108" y="61" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:1.24s" cx="121" cy="64" r="1.6" fill="#ffd23f"/><rect x="108" y="71" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:1.41s" cx="121" cy="74" r="1.6" fill="#3ddc84"/><rect x="108" y="81" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.08s" cx="121" cy="84" r="1.6" fill="#33d6ff"/><rect x="108" y="91" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.25s" cx="121" cy="94" r="1.6" fill="#ffd23f"/><rect x="134" y="35" width="22" height="70" rx="2" fill="#120f2e" stroke="#5b52b5"/><rect x="137" y="41" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:1.20s" cx="150" cy="44" r="1.6" fill="#33d6ff"/><rect x="137" y="51" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:1.37s" cx="150" cy="54" r="1.6" fill="#ffd23f"/><rect x="137" y="61" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.04s" cx="150" cy="64" r="1.6" fill="#3ddc84"/><rect x="137" y="71" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.21s" cx="150" cy="74" r="1.6" fill="#33d6ff"/><rect x="137" y="81" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.38s" cx="150" cy="84" r="1.6" fill="#ffd23f"/><rect x="137" y="91" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.55s" cx="150" cy="94" r="1.6" fill="#3ddc84"/><rect x="163" y="35" width="22" height="70" rx="2" fill="#120f2e" stroke="#5b52b5"/><rect x="166" y="41" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.00s" cx="179" cy="44" r="1.6" fill="#ffd23f"/><rect x="166" y="51" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.17s" cx="179" cy="54" r="1.6" fill="#3ddc84"/><rect x="166" y="61" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.34s" cx="179" cy="64" r="1.6" fill="#33d6ff"/><rect x="166" y="71" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.51s" cx="179" cy="74" r="1.6" fill="#ffd23f"/><rect x="166" y="81" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.68s" cx="179" cy="84" r="1.6" fill="#3ddc84"/><rect x="166" y="91" width="16" height="6" rx="1" fill="#1f1a4a"/><circle class="dc-led" style="animation-delay:0.85s" cx="179" cy="94" r="1.6" fill="#33d6ff"/></g>
+  <text x="100" y="15" text-anchor="middle" fill="#fff" font-size="9" font-family="Nunito,Arial" font-weight="800">DATACENTER</text>
+ </svg><b>3. Datacenter</b><span>een hal vol computers (servers) die dag en nacht draaien</span></div>
+ <div class="dc-arrow"><span class="dc-dot"></span></div>
+ <div class="dc-step"><div class="dc-ico dc-pulse" style="font-size:32px;white-space:nowrap">⚡💧🔥</div><b>4. Stroom, water, warmte</b><span>servers verbruiken stroom, worden heet en moeten gekoeld worden met water</span></div>
+ <div class="dc-arrow"><span class="dc-dot"></span></div>
+ <div class="dc-step"><div class="dc-ico">🌍</div><b>5. Milieu</b><span>meer stroom = meer CO₂, meer water = minder water voor de natuur</span></div>
+</div>
+<div class="dc-back"><span>↩️ Het antwoord reist terug naar jou. Moet je opnieuw vragen? Dan begint alles <b>opnieuw</b>.</span></div>
+
+<p>Eén prompt is maar een klein beetje. Maar reken even mee: als alle 500 leerlingen van een school elk <b>3 keer</b> opnieuw moeten vragen, zijn dat al <b>1500 prompts</b>, voor iets dat met <b>500</b> had gekund.</p>
+<div class="note good big">✅ <b>Onthoud:</b> hoe meer prompts je nodig hebt, hoe hoger de kosten voor het milieu. Denk eerst goed na en schrijf <b>meteen</b> een goede prompt!</div></div>
+
+<div class="card"><h2>❓ Stap 4 · Quiz</h2><p class="mut">Test wat jullie geleerd hebben.</p></div>
+${QUIZ.map((q,i)=>`<div class="card"><h3>Vraag ${i+1}: ${q.q}</h3>${q.o.map((o,j)=>`<button class="opt ${S.quiz[i]!==undefined?(j===q.a?"right":(S.quiz[i]===j?"wrong":"")):""}" onclick="ans(${i},${j})">${o}</button>`).join("")}${S.quiz[i]!==undefined?`<div class="note ${S.quiz[i]===q.a?"good":"warn"}">${S.quiz[i]===q.a?"✅ Juist!":"❌ Net niet."} ${q.u}</div>`:""}</div>`).join("")}
+${quizDone?`<button class="btn grn big" onclick="finish('m1',30,'💬 Prompt-starter');go('les1')">Missie voltooid → volgende</button>`:""}`:""}`};
+function oorSend(){const t=(S.m1.draft||($("oorp")&&$("oorp").value)||"").trim();if(t.split(/\s+/).length<3){toast("Typ eerst een prompt 🙂","var(--org)");return}
+ const r=oorCheck(t);const price=oorPrice(r.miss.length);S.m1.tries.push({text:t,miss:r.miss,extra:r.extra,price});S.m1.read=false;S.m1.draft=t;
+ if(!r.miss.length){S.xp+=[30,20,10][S.m1.tries.length-1]||10;confetti(40)}pay(price,t,"Oortjes");render()}
+function ans(i,j){if(S.quiz[i]!==undefined)return;S.quiz[i]=j;if(j===QUIZ[i].a)S.xp+=10;save();render()}
+
+/* ============ M2 PREP ============ */
+const PREP=[
+ {k:"P",c:"cP1",n:"Prompt",w:"Wat moet de AI maken? Zeg het duidelijk.",v:"Schrijf een lied voor de paasviering."},
+ {k:"R",c:"cR",n:"Rol",w:"Wie moet de AI spelen?",v:"Jij bent een songschrijver die liedjes maakt voor jongeren."},
+ {k:"E",c:"cE",n:"Expliciete instructies",w:"Hoe moet het eruitzien? Opbouw, lengte, rijm.",v:"Maak een refrein van 4 zinnen en 2 strofen. Laat het rijmen."},
+ {k:"P",c:"cP2",n:"Parameters",w:"De details: taal, stijl, sfeer, voor wie.",v:"Taal: Nederlands. Stijl: pop. Sfeer: hoopvol. Voor leerlingen van 12 tot 18 jaar."}];
+const EL=[
+ {k:"P",c:"#2a63ff",fg:"#fff",n:"Prompt",h:"zegt wat de AI moet maken"},
+ {k:"R",c:"#a02cff",fg:"#fff",n:"Rol",h:"zegt wie de AI moet zijn"},
+ {k:"E",c:"#ff5fd2",fg:"#2a0620",n:"Instructies",h:"zegt hoe het eruit moet zien (aantal, opbouw)"},
+ {k:"P",c:"#ffb020",fg:"#2a1500",n:"Parameters",h:"voor wie, taal, sfeer, leeftijd"},
+ {k:"✂️",c:"#33d6ff",fg:"#06122a",n:"Duidelijk & kort",h:"geen lange, verwarde zinnen"},
+ {k:"🎯",c:"#33d6ff",fg:"#06122a",n:"Specifiek",h:"genoeg details over de situatie"},
+ {k:"🔓",c:"#33d6ff",fg:"#06122a",n:"Open",h:"geen ja/nee-vraag"},
+ {k:"🔤",c:"#33d6ff",fg:"#06122a",n:"Foutloos",h:"geen spelfouten"}];
+// 1 = aanwezig, 2 = ontbreekt
+const VB=[
+ {p:"kan je iets zegen over gezond eten",a:[2,2,2,2,2,2,2,2],
+  u:"Deze prompt mist alles! “Iets zeggen” is geen duidelijke opdracht, er is geen rol, geen vorm en geen details. Het is een ja/nee-vraag en er staat een fout in: <b>zegen</b> moet <b>zeggen</b> zijn."},
+ {p:"Jij bent een kinderverzorgster. Maak een dagplanning met 5 activiteiten voor een kinderdagverblijf. Zet elke activiteit op een nieuwe regel. De kinderen zijn 3 jaar oud en het regent buiten.",a:[1,1,1,1,1,1,1,1],
+  u:"Perfect! Rol (kinderverzorgster), opdracht (dagplanning), instructies (5 activiteiten, elke op een nieuwe regel) en parameters (3 jaar, het regent). Duidelijk, open en foutloos."},
+ {p:"Kan jij een liedje maken voor de verjaardag van mijn oma? Ze wordt 80 en ze houdt van bloemen en dansen. Het liedje heeft 2 strofen en is in het Nederlands.",a:[1,2,1,1,1,1,2,1],
+  u:"Bijna goed! Maar er is <b>geen rol</b> (bv. “Jij bent een songschrijver”) en het is een <b>ja/nee-vraag</b> (“Kan jij…?”). Beter: “Schrijf een liedje voor…”."},
+ {p:"Jij bent een verpleegkundige. Schrijf uitleg over handen wassen in 5 stappen, maar zorg ervoor dat het eigenlijk wel, ook al is dat misschien niet zo heel erg nodig, een beetje grappig zou kunnen zijn als dat lukt.",a:[1,1,1,2,2,2,1,1],
+  u:"Rol, opdracht en instructies (5 stappen) zijn er. Maar de zin is <b>lang en verward</b>. En <b>voor wie</b> is de uitleg? Kleuters? Bejaarden? Die details ontbreken."},
+ {p:"Jij bent een kok. Gef een recept voor een gezonde soep voor 4 persoonen in een woonzorgsentrum. Schrijf de stappen in een genummerde lijst en gebruik makkelijke woorden.",a:[1,1,1,1,1,1,1,2],
+  u:"Alles is aanwezig, behalve: <b>foutloos</b>. Fouten: <b>gef</b> → geef, <b>persoonen</b> → personen, <b>woonzorgsentrum</b> → woonzorgcentrum. Lees altijd na!"}];
+function vbSel(i,j){S.m2=S.m2||{sel:VB.map(()=>Array(8).fill(0)),chk:[]};if(S.m2.chk[i])return;S.m2.sel[i][j]=(S.m2.sel[i][j]%2)+1;save();render()}
+function vbChk(i){const sel=S.m2.sel[i];if(sel.some(x=>!x)){toast("Duid eerst alle 8 vakjes aan","var(--org)");return}S.m2.chk[i]=true;const good=sel.filter((x,j)=>x===VB[i].a[j]).length;S.xp+=good;save();render();toast(good===8?"8/8 juist! +8 XP 🎉":`${good}/8 juist · +${good} XP`,good===8?"var(--grn)":"var(--yel)")}
+function vbTiles(i){const sel=S.m2.sel[i],chk=S.m2.chk[i];return `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:10px 0">${EL.map((e,j)=>{const v=sel[j],ok=chk&&v===VB[i].a[j];
+ const bg=!v?"#16123a":v===1?"#3ddc8433":"#ff5a6e33";const bc=chk?(ok?"var(--grn)":"var(--red)"):(v===1?"var(--grn)":v===2?"var(--red)":"var(--line)");
+ return `<div onclick="vbSel(${i},${j})" style="cursor:${chk?"default":"pointer"};background:${bg};border:2px ${chk&&!ok?"dashed":"solid"} ${bc};border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center">
+ <span style="flex:none;width:38px;height:38px;border-radius:50%;background:${e.c};color:${e.fg};display:grid;place-items:center;font:700 18px Fredoka">${e.k}</span>
+ <span style="line-height:1.2"><b>${e.n}</b><br><span class="small">${!v?`<span class="mut">klik om te kiezen</span>`:v===1?"✅ aanwezig":"❌ ontbreekt"}${chk&&!ok?`<br><b style="color:var(--red)">juist: ${VB[i].a[j]===1?"aanwezig":"ontbreekt"}</b>`:""}</span></span></div>`}).join("")}</div>`}
+views.m2=()=>{S.doc.flip=S.doc.flip||[];S.m2=S.m2||{sel:VB.map(()=>Array(8).fill(0)),chk:[]};const flipped=S.doc.flip.filter(Boolean).length===4;const nChk=VB.filter((v,i)=>S.m2.chk[i]).length;
+return `${back("les1","← Terug naar les 1")}<h1>Missie 2 · Het PREP-geheim</h1>
+<h2>📖 Stap 1 · De uitleg</h2>
+<p class="big">Een goede prompt heeft <b>4 ingrediënten</b>. Klik op elke kaart om ze om te draaien.</p>
+<div class="prep">${PREP.map((p,i)=>`<div class="flip ${S.doc.flip[i]?"on":""}" onclick="flipC(${i},this)"><div class="in"><div class="f ${p.c}">${p.k}<small>${p.n}</small></div><div class="b"><b style="font-size:18px">${p.k} = ${p.n}</b><div style="margin:6px 0">${p.w}</div><div style="background:#f1efff;border-radius:10px;padding:8px;font-style:italic">“${p.v}”</div></div></div></div>`).join("")}</div>
+<div class="card" style="margin-top:20px"><h3>🔑 Extra geheimen van een goede prompt</h3>
+<div class="grid g2"><div>✂️ <b>Duidelijk en kort</b><br><span class="mut">geen moeilijke of dubbelzinnige zinnen</span></div><div>🎯 <b>Specifiek</b><br><span class="mut">geef zo veel mogelijk details</span></div><div>🔓 <b>Open</b><br><span class="mut">geen ja/nee-vragen</span></div><div>🔤 <b>Foutloos</b><br><span class="mut">lees na voor je verstuurt</span></div></div></div>
+${!flipped?`<p class="mut">Nog ${4-S.doc.flip.filter(Boolean).length} kaart(en) omdraaien om verder te gaan…</p>`:`
+<h2 style="margin-top:26px">🕵️ Stap 2 · Speurneus: wat zit erin?</h2>
+<div class="note">Lees elke prompt. Klik op elk vakje: <b>1 klik = ✅ aanwezig</b>, <b>2 klikken = ❌ ontbreekt</b>. Hebben jullie alle 8 vakjes gekozen? Klik dan op <b>Controleer</b>.<br><span class="small">💡 Typist klikt, checker leest de prompt hardop voor.</span></div>
+<details class="small mut" style="margin:6px 0 10px"><summary style="cursor:pointer">❓ Wat betekenen de 8 vakjes?</summary><ul>${EL.map(e=>`<li><b>${e.n}</b>: ${e.h}</li>`).join("")}</ul></details>
+${VB.map((v,i)=>i>0&&!S.m2.chk[i-1]?"":`<div class="card"><h3>Prompt ${i+1} van ${VB.length}</h3><div class="preview">“${esc(v.p)}”</div>${vbTiles(i)}
+${S.m2.chk[i]?`<div class="note ${S.m2.sel[i].every((x,j)=>x===v.a[j])?"good":"warn"}">${S.m2.sel[i].filter((x,j)=>x===v.a[j]).length}/8 juist. ${v.u}</div>`:`<button class="btn yel" onclick="vbChk(${i})">🔎 Controleer</button>`}</div>`).join("")}
+${nChk===VB.length?`<button class="btn grn big" onclick="finish('m2',30,'🔑 PREP-kenner');go('les1')">Ik ken het geheim → volgende</button>`:""}`}`};
+function flipC(i,el){el.classList.toggle("on");if(!S.doc.flip[i]){S.doc.flip[i]=true;save();setTimeout(render,700)}}
+
+/* ============ M3 PROMPT-DOKTER ============ */
+const DOC=[
+ {p:"Maak een liedje.",has:[1,0,0,0],tip:"Er staat alleen wát de AI moet doen. Geen rol, geen opbouw, geen details."},
+ {p:"Jij bent een rapper. Schrijf een tekst.",has:[1,1,0,0],tip:"Er is een rol en een opdracht, maar hoe lang? Waarover? In welke taal?"},
+ {p:"Schrijf een gedicht over de lente in het Nederlands voor kinderen van 8 jaar.",has:[1,0,0,1],tip:"Goede details! Maar geen rol en geen opbouw (hoeveel regels? rijm?)."},
+ {p:"Jij bent een sportcoach. Maak een schema met 5 oefeningen, elke oefening op een nieuwe regel.",has:[1,1,1,0],tip:"Bijna perfect! Maar voor wie? Welk niveau? Hoe lang?"}];
+const L=["P","R","E","P"],LC=["m1","m2","m3","m4"],LN=["Prompt","Rol","Instructies","Parameters"];
+views.m3=()=>{S.doc.sel=S.doc.sel||DOC.map(()=>[0,0,0,0]);S.doc.chk=S.doc.chk||[];const all=DOC.every((d,i)=>S.doc.chk[i]);
+return `${back("les1","← Terug naar les 1")}<h1>Missie 3 · Prompt-dokter 🩺</h1>
+<p class="big">Deze prompts zijn ziek! 🤒 Klik bij elke prompt aan welke PREP-ingrediënten er <b>wel</b> in zitten. Druk dan op <b>Diagnose</b>.</p>
+${DOC.map((d,i)=>`<div class="card"><div class="preview">“${d.p}”</div>
+<div class="meter">${L.map((l,j)=>`<div class="${S.doc.sel[i][j]?"ok "+LC[j]:""}" style="cursor:pointer" onclick="docSel(${i},${j})">${l}<div class="small" style="font-family:Nunito">${LN[j]}</div></div>`).join("")}</div>
+${S.doc.chk[i]?(()=>{const ok=d.has.every((h,j)=>!!h===!!S.doc.sel[i][j]);return `<div class="note ${ok?"good":"warn"}">${ok?"✅ Juiste diagnose!":"🔎 Bijna. Juist was: "+d.has.map((h,j)=>h?L[j]+" ("+LN[j]+")":"").filter(Boolean).join(", ")+"."} ${d.tip}</div>`})():`<button class="btn sm" onclick="docChk(${i})">🩺 Diagnose</button>`}</div>`).join("")}
+${all?`<div class="card"><h3>💊 Laatste test: welke prompt is gezond?</h3>${["Lied over pasen, maak iets cool","Jij bent een songschrijver. Schrijf een vrolijk lied voor de paasviering van onze school, met een refrein van 4 zinnen en 2 strofen die rijmen. Taal: Nederlands. Stijl: pop. Voor jongeren van 12 tot 18 jaar.","Kan jij een lied schrijven over pasen?"].map((o,j)=>`<button class="opt ${S.doc.fin!==undefined?(j===1?"right":S.doc.fin===j?"wrong":""):""}" onclick="docFin(${j})">${o}</button>`).join("")}
+${S.doc.fin!==undefined?`<div class="note good">✅ De tweede prompt heeft alle 4: <span class="tag cP1">P</span><span class="tag cR">R</span><span class="tag cE">E</span><span class="tag cP2">P</span></div><button class="btn grn big" onclick="finish('m3',40,'🩺 Prompt-dokter');go('les1')">Patiënten genezen → volgende</button>`:""}</div>`:""}`};
+function docSel(i,j){if(S.doc.chk[i])return;S.doc.sel[i][j]=S.doc.sel[i][j]?0:1;save();render();}
+function docChk(i){S.doc.chk[i]=true;if(DOC[i].has.every((h,j)=>!!h===!!S.doc.sel[i][j]))S.xp+=10;save();render()}
+function docFin(j){if(S.doc.fin!==undefined)return;S.doc.fin=j;if(j===1)S.xp+=10;save();render()}
+
+/* ============ M4 PROEFRIT ============ */
+const TOP=["het frietkot","maandagochtend","je gsm","de schoolbus","je lievelingseten","de refter"];
+function prepScore(parts){return parts.filter(x=>x&&String(x).trim().length>3).length}
+function priceOf(n,read){return (n===4&&read)?0:(n>=3?10:25)}
+views.m4=()=>{const o=S.oef;const txt=[o.r,o.p,o.e,o.par].filter(x=>x.trim()).join(" ");const n=prepScore([o.p,o.r,o.e,o.par]);
+return `${back("les1","← Terug naar les 1")}<h1>Missie 4 · Proefrit in Copilot 🚗</h1>
+<p class="big">Oefen eerst met iets grappigs: laat Copilot een <b>korte rap van 4 zinnen</b> schrijven. Kies een onderwerp:</p>
+<div class="chips">${TOP.map(t=>`<button class="chip ${o.topic===t?"on":""}" onclick="S.oef.topic='${t}';save();render()">${t}</button>`).join("")}</div>
+<div class="card">
+<label class="lbl"><span class="tag cR">R</span> Rol: wie moet Copilot zijn?</label><input type="text" id="o_r" placeholder="bv. Jij bent een grappige rapper." value="${esc(o.r)}" oninput="S.oef.r=this.value;save();upd4()">
+<label class="lbl"><span class="tag cP1">P</span> Prompt: wat moet Copilot maken?</label><input type="text" id="o_p" placeholder="bv. Schrijf een rap over ${esc(o.topic||"…")}." value="${esc(o.p)}" oninput="S.oef.p=this.value;save();upd4()">
+<label class="lbl"><span class="tag cE">E</span> Expliciete instructies: hoe moet het eruitzien?</label><input type="text" id="o_e" placeholder="bv. Maak 4 zinnen die rijmen, elke zin op een nieuwe regel." value="${esc(o.e)}" oninput="S.oef.e=this.value;save();upd4()">
+<label class="lbl"><span class="tag cP2">P</span> Parameters: taal, sfeer, voor wie?</label><input type="text" id="o_par" placeholder="bv. Taal: Nederlands. Sfeer: grappig. Voor jongeren van 15 jaar." value="${esc(o.par)}" oninput="S.oef.par=this.value;save();upd4()">
+<div id="m4out"></div></div>
+${S.done.m4?"":`<p class="mut">Tip: tevreden met het antwoord van Copilot? Dan is de missie voltooid.</p>`}
+${S.log.some(l=>l.kind==="Proefrit")?`<button class="btn grn big" onclick="finish('m4',40,'🚗 Copilot-rijbewijs');go('kaart')">Copilot getest → les 1 klaar!</button>`:""}`};
+views.m4.after=()=>upd4();
+function oefText(){const o=S.oef;return [o.r,o.p,o.e,o.par].filter(x=>x.trim()).join(" ")}
+function upd4(){const o=S.oef;const txt=oefText();const n=prepScore([o.p,o.r,o.e,o.par]);const pr=priceOf(n,o.read);
+$("m4out").innerHTML=`<h3 style="margin-top:20px">Jullie prompt</h3>
+<div class="meter">${[o.p,o.r,o.e,o.par].map((x,j)=>`<div class="${x.trim().length>3?"ok "+["m1","m2","m3","m4"][j]:""}">${["P","R","E","P"][j]}</div>`).join("")}</div>
+<div class="preview">${esc(txt)||"<span style='color:#999'>Vul de vakjes hierboven in…</span>"}</div>
+<label class="check ${o.read?"on":""}"><input type="checkbox" ${o.read?"checked":""} onchange="S.oef.read=this.checked;save();upd4()"> 🔍 De checker heeft de prompt nagelezen: geen spelfouten, duidelijk.</label>
+<p><b>Prijs van deze prompt: <span style="color:${pr===0?"var(--grn)":pr===10?"var(--yel)":"var(--red)"}">€${pr}</span></b> ${pr>0?`<span class="mut small">(${n<4?"nog niet alle 4 PREP-ingrediënten":"nog niet nagelezen"})</span>`:"🤑"}</p>
+<div class="row"><button class="btn" onclick="copy(oefText())" ${txt?"":"disabled"}>📋 1. Kopieer prompt</button><a class="btn pink" href="${COPILOT_URL}" target="_blank" rel="noopener">🤖 2. Open Copilot</a><button class="btn yel" ${txt?"":"disabled"} onclick="pay(${pr},oefText(),'Proefrit');render()">✅ 3. Verstuurd in Copilot</button></div>
+<p class="small mut">In Copilot: klik in het tekstvak, druk <b>Ctrl + V</b> en dan <b>Enter</b>.</p>`}
+
+/* ============ M5 INGREDIËNTEN ============ */
+const THEMA="(Wel)kom aan boord - Samen in zee";
+const IDEE=["samen in zee","verbondenheid","samenwerking","iedereen mee","niemand uit de boot laten vallen","allemaal samen vooruit","doel in zicht","baken voor elkaar","er zijn voor elkaar"];
+const TAAL=["Nederlands","Engels","Frans","Nederlands + Engels","Turks","Arabisch","Pools","Spaans"];
+const STIJL=["🎤 pop","🧢 rap","🎸 rock","🙌 gospel","🌴 reggae","🤠 country","🎹 ballade","🪩 dance","🔥 afrobeat","🥳 feestlied","🎻 klassiek","🎺 jazz"];
+const SFEER=["hoopvol","vrolijk","rustig","krachtig","ontroerend","feestelijk","dromerig"];
+const chipSel=(arr,list,key,multi=true)=>list.map(x=>`<button class="chip ${(multi?arr.includes(x):arr===x)?"on":""}" onclick="tog('${key}','${x.replace(/'/g,"\\'")}',${multi})">${x}</button>`).join("");
+function tog(path,val,multi){const [a,b]=path.split(".");if(multi){const arr=S[a][b];const i=arr.indexOf(val);i>=0?arr.splice(i,1):arr.push(val)}else{S[a][b]=val}save();render()}
+views.m5=()=>{const g=S.ing;g.thema=THEMA;const ok=g.ideeen.length>=1&&g.ideeen.length<=3&&g.taal&&g.stijl.length&&g.sfeer.length;
+return `${back("les2","← Terug naar les 2")}<h1>Missie 5 · Kies jullie ingrediënten 🍳</h1>
+<div class="card" style="background:linear-gradient(135deg,#0d4a6b,#1a6fa0);border-color:#33d6ff"><div class="row" style="gap:16px"><div style="font-size:64px;line-height:1">⛵🌊</div><div><div class="mut" style="color:#cfefff">Jaarthema van onze school</div><h2 style="margin:2px 0;font-size:32px">${THEMA}</h2><div style="color:#cfefff">Jullie lied gaat over dit thema. Zo past het in de paasviering.</div></div></div></div>
+<div class="card"><h3>⚓ Kies 2 of 3 woorden die jullie in het lied willen</h3><p class="mut">Deze woorden komen van de leerkracht die de viering voorbereidt.</p><div class="chips" style="margin-top:10px">${chipSel(g.ideeen,IDEE,"ing.ideeen")}</div>${g.ideeen.length>3?`<div class="note warn small">Jullie kozen ${g.ideeen.length} woorden. Meer dan 3 wordt een rommelig lied. Kies er maximaal 3.</div>`:""}</div>
+<div class="card"><h3>🌍 In welke taal zingen jullie?</h3><div class="chips">${chipSel(g.taal,TAAL,"ing.taal",false)}</div>
+<input type="text" placeholder="Andere taal? Typ ze hier" value="${TAAL.includes(g.taal)?"":esc(g.taal)}" onchange="S.ing.taal=this.value||'Nederlands';save();render()" style="max-width:360px"></div>
+<div class="card"><h3>🎶 Welke stijl? <span class="mut small">(1 of 2 kiezen)</span></h3><div class="chips">${chipSel(g.stijl,STIJL,"ing.stijl")}</div></div>
+<div class="card"><h3>💫 Welke sfeer?</h3><div class="chips">${chipSel(g.sfeer,SFEER,"ing.sfeer")}</div></div>
+${ok?`<button class="btn grn big" onclick="finish('m5',30,'🍳 Chef-songwriter');go('m6')">Ingrediënten klaar → bouw de prompt</button>`:`<p class="mut">Kies 1 tot 3 woorden, een taal, een stijl en een sfeer.</p>`}`};
+
+/* ============ M6 PROMPT BOUWEN ============ */
+const ROL=["Jij bent een ervaren songschrijver","Jij bent een rapper die mooie, positieve teksten schrijft","Jij bent een songschrijver die liedjes maakt voor jongeren","Jij bent een koorleider die meezingers schrijft"];
+const EIN=["Maak een refrein van 4 korte zinnen dat makkelijk mee te zingen is.","Maak 2 strofen van 4 zinnen.","Voeg een bridge toe.","Laat de zinnen rijmen.","Gebruik korte en eenvoudige zinnen.","Zet boven elk deel of het een strofe of refrein is.","Bedenk ook een titel.","Het lied duurt ongeveer 2 à 3 minuten."];
+const strip=s=>s.replace(/^[^\p{L}]+/u,"").trim();
+function autoPar(){const g=S.ing;
+return `Het thema is: ${THEMA}.${g.ideeen.length?" Gebruik deze woorden of ideeën: "+g.ideeen.join(", ")+".":""} Taal: ${g.taal}. Stijl: ${g.stijl.map(strip).join(" en ")||"…"}. Sfeer: ${g.sfeer.join(" en ")||"…"}. Het lied is voor leerlingen van 12 tot 18 jaar en hun leerkrachten. Gebruik nette, respectvolle taal.`}
+function buildPrompt(){const p=S.pr;return [p.r&&(p.r.trim().replace(/\.?$/,".")),p.p,[...p.e,p.eExtra].filter(x=>x&&x.trim()).join(" "),p.par].filter(x=>x&&x.trim()).join("\n")}
+views.m6=()=>{const p=S.pr;if(!p.par)p.par=autoPar();
+return `${back("les2","← Terug naar les 2")}<h1>Missie 6 · Bouw jullie PREP-prompt 🧱</h1>
+<div class="note warn">⭐ <b>Dit is de prompt waarop jullie punten krijgen!</b> Vul elk blok in. Pas de tekst aan in jullie eigen woorden.</div>
+<div class="card">
+<label class="lbl"><span class="tag cR">R</span> Rol: kies of schrijf zelf</label><div class="chips">${ROL.map(r=>`<button class="chip add ${p.r===r?"on":""}" onclick="S.pr.r=${JSON.stringify(r).replace(/"/g,"&quot;")};save();render()">${r}</button>`).join("")}</div>
+<input type="text" value="${esc(p.r)}" placeholder="Jij bent …" oninput="S.pr.r=this.value;save();upd6()">
+<label class="lbl"><span class="tag cP1">P</span> Prompt: wat moet Copilot maken?</label><input type="text" value="${esc(p.p)}" oninput="S.pr.p=this.value;save();upd6()">
+<label class="lbl"><span class="tag cE">E</span> Expliciete instructies: klik aan wat jullie willen</label>
+${EIN.map(e=>`<label class="check ${p.e.includes(e)?"on":""}"><input type="checkbox" ${p.e.includes(e)?"checked":""} onchange="togE(${JSON.stringify(e).replace(/"/g,"&quot;")})"> ${e}</label>`).join("")}
+<input type="text" value="${esc(p.eExtra)}" placeholder="Nog een eigen instructie? bv. Begin het lied met een vraag." oninput="S.pr.eExtra=this.value;save();upd6()">
+<label class="lbl"><span class="tag cP2">P</span> Parameters <span class="mut small">(komt uit missie 5, je mag aanpassen)</span></label>
+<textarea oninput="S.pr.par=this.value;save();upd6()" style="min-height:100px">${esc(p.par)}</textarea>
+<button class="btn ghost sm" onclick="S.pr.par=autoPar();save();render()">↻ Opnieuw uit missie 5 halen</button>
+<div id="m6out"></div></div>
+${S.log.some(l=>l.kind==="Lied-prompt")?`<button class="btn grn big" onclick="finish('m6',60,'🧱 Prompt-bouwer');go('m7')">Copilot heeft ons lied → bijsturen</button>`:""}`};
+views.m6.after=()=>upd6();
+function togE(e){const a=S.pr.e;const i=a.indexOf(e);i>=0?a.splice(i,1):a.push(e);save();render()}
+function upd6(){const p=S.pr;const txt=buildPrompt();const n=prepScore([p.p,p.r,[...p.e,p.eExtra].join(" "),p.par]);const pr=priceOf(n,p.read);S.pr.text=txt;
+$("m6out").innerHTML=`<h3 style="margin-top:22px">Jullie prompt</h3>
+<div class="meter">${[p.p,p.r,[...p.e,p.eExtra].join(" "),p.par].map((x,j)=>`<div class="${x.trim().length>3?"ok "+["m1","m2","m3","m4"][j]:""}">${["P","R","E","P"][j]}</div>`).join("")}</div>
+<div class="preview">${esc(txt)}</div>
+<label class="check ${p.read?"on":""}"><input type="checkbox" ${p.read?"checked":""} onchange="S.pr.read=this.checked;save();upd6()"> 🔍 De checker las de prompt hardop voor: alles klopt en er staan geen spelfouten in.</label>
+<p><b>Prijs van deze prompt: <span style="color:${pr===0?"var(--grn)":pr===10?"var(--yel)":"var(--red)"}">€${pr}</span></b></p>
+<div class="row"><button class="btn" onclick="copy(S.pr.text)">📋 1. Kopieer prompt</button><a class="btn pink" href="${COPILOT_URL}" target="_blank" rel="noopener">🤖 2. Open Copilot</a><button class="btn yel" onclick="pay(${pr},S.pr.text,'Lied-prompt');render()">✅ 3. Verstuurd in Copilot</button></div>`}
+
+/* ============ M7 BIJSTUREN ============ */
+const VV=["Maak het refrein korter en makkelijker om mee te zingen.","Vervang moeilijke woorden door eenvoudige woorden.","Laat strofe 2 beter rijmen.","Maak de sfeer hoopvoller.","Voeg meer over het thema toe in strofe 1.","Maak elke zin korter, zodat je hem kan zingen."];
+views.m7=()=>{const c=S.vcheck;const n=c.filter(Boolean).length;const pr=n===2?0:n===1?10:25;
+return `${back("les2","← Terug naar les 2")}<h1>Missie 7 · Bijsturen als een pro 🔧</h1>
+<p class="big">Het eerste antwoord van een AI is zelden perfect. Pro's sturen bij met een <b>vervolgprompt</b>: zeg precies <b>wat</b> er moet veranderen.</p>
+<div class="card"><h3>1. Plak het lied van Copilot hier</h3><p class="mut small">In Copilot: selecteer de tekst of klik op het kopieer-icoon 📋. Hier: Ctrl + V.</p>
+<textarea style="min-height:200px" placeholder="Plak hier het lied…" oninput="S.lyrics=this.value;save()">${esc(S.lyrics)}</textarea></div>
+<div class="card"><h3>2. Wat kan beter? Schrijf een vervolgprompt</h3>
+<div class="note bad small">❌ Slecht: “maak het beter” &nbsp; ✅ Goed: “Maak het refrein korter en laat het rijmen.”</div>
+<div class="chips">${VV.map(v=>`<button class="chip add" onclick="S.vervolg=(S.vervolg?S.vervolg+' ':'')+${JSON.stringify(v).replace(/"/g,"&quot;")};save();render()">+ ${v}</button>`).join("")}</div>
+<textarea id="vv" placeholder="Typ jullie vervolgprompt…" oninput="S.vervolg=this.value;save()">${esc(S.vervolg)}</textarea>
+<label class="check ${c[0]?"on":""}"><input type="checkbox" ${c[0]?"checked":""} onchange="S.vcheck[0]=this.checked;save();render()"> 🎯 Onze vervolgprompt zegt precies wát er moet veranderen.</label>
+<label class="check ${c[1]?"on":""}"><input type="checkbox" ${c[1]?"checked":""} onchange="S.vcheck[1]=this.checked;save();render()"> 🔍 Nagelezen: geen spelfouten.</label>
+<p><b>Prijs: <span style="color:${pr===0?"var(--grn)":pr===10?"var(--yel)":"var(--red)"}">€${pr}</span></b></p>
+<div class="row"><button class="btn" onclick="copy(S.vervolg)">📋 Kopieer</button><a class="btn pink" href="${COPILOT_URL}" target="_blank" rel="noopener">🤖 Open Copilot</a><button class="btn yel" onclick="if(!S.vervolg.trim()){toast('Typ eerst een vervolgprompt','var(--org)');return}pay(${pr},S.vervolg,'Vervolgprompt');S.vervolg='';S.vcheck=[false,false];save();render()">✅ Verstuurd</button></div>
+<p class="small mut">Je mag meerdere vervolgprompts sturen. Elke prompt komt op de rekening!</p></div>
+${S.log.some(l=>l.kind==="Vervolgprompt")?`<div class="card"><h3>3. Plak hier de verbeterde versie</h3><textarea style="min-height:200px" placeholder="Plak hier het verbeterde lied…" oninput="S.lyrics=this.value;save()">${esc(S.lyrics)}</textarea><p class="mut small">(Dit vervangt het eerste lied.)</p></div>
+<button class="btn grn big" onclick="if(!S.lyrics.trim()){toast('Plak eerst jullie lied','var(--org)');return}finish('m7',50,'🔧 Bijstuur-pro');go('m8')">Ons lied is top → nette-taal-check</button>`:""}`};
+
+/* ============ M8 NETTE-TAAL-CHECK ============ */
+const BAD=["kut","klote","kanker","kankeren","tering","tyfus","godverdomme","verdomme","shit","fuck","fucking","fuck","bitch","hoer","slet","lul","eikel","klootzak","mongool","debiel","neger","nikker","nigger","nigga","merde","putain","connard","salope","damn","ass","asshole","bastard","wtf","sukkel","idioot","loser"];
+const CHK=["Er staan geen scheldwoorden of vuile woorden in.","Niemand wordt uitgelachen of gekwetst (geen racisme, geen pesten).","Het lied toont respect voor het geloof en voor iedereen.","Het lied past in een viering op school.","We hebben de spelling nagekeken.","We kunnen het refrein zelf meezingen."];
+let STFAIL=0,STLOCK=0;
+function stempel(){const el=$("stc");if(Date.now()<STLOCK){toast("Even wachten… roep de leerkracht","var(--red)");return}
+ const ok=codeHash(el.value.trim().toUpperCase())===STEMPELHASH;el.value="";
+ if(ok){STFAIL=0;S.stempel=true;save();confetti();render()}else{STFAIL++;if(STFAIL>=3){STLOCK=Date.now()+60000;STFAIL=0;toast("3 keer fout: 1 minuut geblokkeerd 🔒","var(--red)")}else toast("Die code klopt niet","var(--red)")}}
+function scanBad(t){const found=new Set();const low=t.toLowerCase();BAD.forEach(w=>{if(new RegExp("(^|[^\\p{L}])"+w+"([^\\p{L}]|$)","u").test(low))found.add(w)});return [...found]}
+function hlBad(t){let h=esc(t);scanBad(t).forEach(w=>{h=h.replace(new RegExp("(^|[^\\p{L}])("+w+")(?=[^\\p{L}]|$)","giu"),"$1<span class='hl'>$2</span>")});return h}
+views.m8=()=>{const found=scanBad(S.lyrics);const all=CHK.every((c,i)=>S.checks[i]);
+return `${back("les2","← Terug naar les 2")}<h1>Missie 8 · Nette-taal-check ✅</h1>
+<p class="big">Jullie lied wordt misschien gezongen voor de hele school. Is het er klaar voor?</p>
+<div class="card"><h3>🤖 Automatische scan</h3>${!S.lyrics.trim()?`<div class="note warn">Nog geen lied geplakt. Ga terug naar <a style="cursor:pointer" onclick="go('m7')">missie 7</a>.</div>`:found.length?`<div class="note bad">⚠️ We vonden woorden die niet in een viering passen: <b>${found.join(", ")}</b>. Laat Copilot ze vervangen met een vervolgprompt, of pas ze zelf aan.</div>`:`<div class="note good">✅ De scan vond geen vuile woorden. Maar een computer ziet niet alles: lees zelf ook na!</div>`}
+<div class="preview" style="max-height:340px;overflow:auto">${hlBad(S.lyrics)||"<span style='color:#999'>…</span>"}</div>
+<div class="row" style="margin-top:10px"><button class="btn ghost sm" onclick="go('m7')">✏️ Lied aanpassen</button></div></div>
+<div class="card"><h3>🔍 Checklist: lees samen na en vink aan</h3>${CHK.map((c,i)=>`<label class="check ${S.checks[i]?"on":""}"><input type="checkbox" ${S.checks[i]?"checked":""} onchange="S.checks[${i}]=this.checked;save();render()"> ${c}</label>`).join("")}</div>
+${all&&!found.length?`<div class="card"><h3>👩‍🏫 Stempel van de leerkracht</h3>${S.stempel?`<div class="note good big">✅ Goedgekeurd door de leerkracht!</div><button class="btn grn big" onclick="finish('m8',50,'✅ Nette-taal-held');go('kaart')">Les 2 klaar! 🎉</button>`:`<p class="big">✋ Steek je hand op. De leerkracht komt jullie lied lezen.</p><div class="note warn">🙈 <b>Leerkracht typt zelf de code.</b> Leerlingen kijken even weg!</div><div class="row"><input type="password" id="stc" autocomplete="off" placeholder="•••••  (alleen leerkracht)" style="max-width:280px" onkeydown="if(event.key==='Enter')stempel()"><button class="btn yel" onclick="stempel()">Stempel!</button></div>`}</div>`:`<p class="mut">Vink alles aan${found.length?" en verwijder de rode woorden":""} om de leerkracht te roepen.</p>`}`};
+
+/* ============ M9 SUNO ============ */
+const SG={genre:["pop","rap","hip hop","rock","gospel","reggae","country","ballad","dance","afrobeat","soul","acoustic","choir"],
+ stem:["female vocals","male vocals","duet","choir","children's choir"],
+ sfeer:["hopeful","happy","uplifting","calm","emotional","powerful","festive","dreamy"],
+ instr:["piano","acoustic guitar","electric guitar","drums","strings","organ","synth","claps"],
+ tempo:["slow","medium tempo","fast"]};
+const SGN={genre:"🎶 Genre",stem:"🎤 Stem",sfeer:"💫 Sfeer",instr:"🎹 Instrumenten",tempo:"⏱️ Tempo"};
+const SGNL={"female vocals":"vrouwenstem","male vocals":"mannenstem","duet":"duet","choir":"koor","children's choir":"kinderkoor","hopeful":"hoopvol","happy":"vrolijk","uplifting":"opbeurend","calm":"rustig","emotional":"ontroerend","powerful":"krachtig","festive":"feestelijk","dreamy":"dromerig","acoustic guitar":"akoestische gitaar","electric guitar":"elektrische gitaar","drums":"drums","strings":"strijkers","organ":"orgel","claps":"handgeklap","slow":"traag","medium tempo":"gemiddeld","fast":"snel","choir ":"koor"};
+function styleText(){const s=S.suno;return [...s.genre,...s.stem,...s.sfeer,...s.instr,s.tempo].filter(Boolean).join(", ")}
+function sunoLyrics(t){return t.split(/\r?\n/).filter(l=>!/^\s*[*_#]*\s*(titel|title)\s*[*_]*\s*:/i.test(l)).map(l=>{const c=l.replace(/[*_#]/g,"").trim();const m=c.match(/^(?:\[)?\s*(refrein|chorus|refrain|strofe|couplet|vers|verse|bridge|brug|intro|outro|pre-?chorus)\s*(\d*)\s*(?:\])?\s*:?\s*(\(.*\))?$/i);
+ if(!m)return l.replace(/\*\*/g,"");const k=m[1].toLowerCase();const map={refrein:"Chorus",chorus:"Chorus",refrain:"Chorus",strofe:"Verse",couplet:"Verse",vers:"Verse",verse:"Verse",bridge:"Bridge",brug:"Bridge",intro:"Intro",outro:"Outro"};const tag=map[k]||(k.startsWith("pre")?"Pre-Chorus":"Verse");return "["+tag+(m[2]&&tag==="Verse"?" "+m[2]:"")+"]"}).join("\n").replace(/\n{3,}/g,"\n\n").trim()}
+const ST=["Jullie zijn <b>ingelogd</b> in Suno (zie stap A).","Klik links op <b>Create</b> en kies bovenaan <b>Custom</b> (of Advanced).","Klik op <b>📋 Kopieer songtekst</b> hieronder en plak die in het vak <b>Lyrics</b> (Ctrl + V).","Bouw hieronder jullie <b>stijl</b>, kopieer en plak in het vak <b>Styles</b>.","Typ de <b>titel</b> van jullie lied in het vak <b>Title</b>.","Klik op de grote knop <b>Create</b>. Suno maakt 2 versies. Even geduld (± 1 minuut) ⏳","Beluister de 2 versies met koptelefoon 🎧 en ga naar missie 10."];
+const ACC=[
+ ["🧑‍🤝‍🧑","Spreek af wie het account maakt.","<b>Eén</b> leerling van het duo maakt een account. Dat is genoeg."],
+ ["🌐","Klik hieronder op <b>🎵 Open Suno</b>.","Suno opent in een nieuw tabblad. Deze app blijft open in het andere tabblad."],
+ ["🔑","Klik rechtsboven op <b>Sign up</b> of <b>Sign in</b>.","Op een gsm staat het soms achter de drie streepjes ☰."],
+ ["🪟","Kies <b>Continue with Microsoft</b> en log in met je <b>schoolaccount</b>.","Dat is hetzelfde e-mailadres en wachtwoord als voor Teams. Lukt dat niet? Kies dan <b>Continue with Google</b>."],
+ ["✅","Klik op <b>Accept</b> of <b>Accepteren</b> als Suno toestemming vraagt.","Suno vraagt of het je naam en e-mailadres mag gebruiken om je account te maken."],
+ ["🏷️","Kies een <b>gebruikersnaam</b> (username).","Gebruik bv. jullie bandnaam zonder spaties. <b>Geen achternaam!</b>"],
+ ["⏭️","Krijg je vragen of een rondleiding? Klik op <b>Skip</b> of op het kruisje ✖.","Je hoeft niets te betalen. Klik nooit op <b>Upgrade</b> of <b>Pro</b>."],
+ ["🎉","Zie je links een menu met <b>Create</b>? Dan is jullie account klaar!",""]];
+const ACCHELP=`<div class="note warn small">🆘 <b>Lukt het niet?</b><br>• Zie je “Microsoft blokkeert” of “toestemming van de beheerder nodig”? Probeer <b>Google</b> of <b>e-mail</b>, of steek je hand op.<br>• Al 5 minuten vast? Steek je hand op.<br>• Engels niet duidelijk? Klik met je rechtermuisknop op de pagina en kies <b>Vertalen naar Nederlands</b>.</div>`;
+
+views.m9=()=>{S.doc.st=S.doc.st||[];S.doc.acc=S.doc.acc||[];const accDone=ACC.every((a,i)=>S.doc.acc[i]);const sl=sunoLyrics(S.lyrics||"");const stt=styleText();
+return `${back("les3","← Terug naar les 3")}<h1>Missie 9 · De Suno-studio 🎛️</h1>
+<p class="big">Vink elke stap af als die klaar is.</p>
+<a class="btn pink big" href="${SUNO_URL}" target="_blank" rel="noopener">🎵 Open Suno</a>
+<div class="card" style="margin-top:16px;${accDone?"border-color:var(--grn)":""}"><h2>🔐 Stap A · Maak een gratis Suno-account ${accDone?"✅":""}</h2>
+${accDone?`<p class="mut">Account klaar! <a style="cursor:pointer" onclick="S.doc.acc=[];save();render()">Stappen opnieuw tonen</a></p>`:`<p>Volg de stappen één voor één. Klik op een stap als die klaar is.</p>
+<ol class="steps">${ACC.map((a,i)=>`<li class="${S.doc.acc[i]?"ok":""}" style="cursor:pointer" onclick="S.doc.acc[${i}]=!S.doc.acc[${i}];save();render()"><span style="font-size:24px">${a[0]}</span> <b style="font-size:19px">${a[1]}</b>${a[2]?`<br><span class="mut small">${a[2]}</span>`:""}</li>`).join("")}</ol>${ACCHELP}`}</div>
+${accDone?`<h2>🎛️ Stap B · Maak jullie lied</h2><ol class="steps" style="margin-top:16px">${ST.map((t,i)=>`<li class="${S.doc.st[i]?"ok":""}" style="cursor:pointer" onclick="S.doc.st[${i}]=!S.doc.st[${i}];save();render()">${t}</li>`).join("")}</ol>`:`<p class="mut big">🔒 Eerst het account maken, dan gaan we muziek maken!</p>`}
+<div class="card"><h3>📝 Songtekst klaar voor Suno</h3><p class="mut small">We zetten automatisch de labels [Verse] en [Chorus] goed, zodat Suno weet wat het refrein is.</p>
+<div class="preview" style="max-height:260px;overflow:auto">${esc(sl)||"<span style='color:#999'>Nog geen lied. Ga naar les 2, missie 7.</span>"}</div>
+<div class="row" style="margin-top:10px"><button class="btn" onclick="copy(sunoLyrics(S.lyrics||''))">📋 Kopieer songtekst</button></div></div>
+<div class="card"><h3>🎚️ Stijl-bouwer <span class="mut small">(Suno begrijpt Engels het best)</span></h3>
+<div class="note small">💡 Een goede stijlprompt heeft <b>genre + stem + sfeer + instrument + tempo</b>. Namen van echte artiesten werken niet.</div>
+${Object.keys(SG).map(k=>`<label class="lbl">${SGN[k]}</label><div class="chips">${SG[k].map(x=>`<button class="chip ${(k==="tempo"?S.suno.tempo===x:S.suno[k].includes(x))?"on":""}" onclick="togS('${k}',${JSON.stringify(x).replace(/"/g,"&quot;")})">${x}${SGNL[x]&&SGNL[x]!==x?` <span class="small" style="opacity:.7">(${SGNL[x]})</span>`:""}</button>`).join("")}</div>`).join("")}
+<h3 style="margin-top:16px">Jullie stijl</h3><div class="preview">${esc(stt)||"<span style='color:#999'>Kies hierboven…</span>"}</div>
+<div class="row" style="margin-top:10px"><button class="btn" onclick="copy(styleText())">📋 Kopieer stijl</button></div>
+<label class="lbl">🏷️ Titel van jullie lied</label><input type="text" value="${esc(S.title)}" placeholder="Titel" oninput="S.title=this.value;save()"></div>
+${S.doc.st.filter(Boolean).length>=6&&stt?`<button class="btn grn big" onclick="finish('m9',50,'🎛️ Producer');go('m10')">Suno heeft ons lied gemaakt → missie 10</button>`:`<div class="note warn"><b>Nog niet klaar:</b><ul style="margin:6px 0 0;padding-left:22px">${!accDone?"<li>Maak eerst het Suno-account (stap A).</li>":""}${ST.map((t,i)=>S.doc.st[i]?"":i).filter(x=>x!=="").length>1?`<li>Vink in stap B nog deze stappen af: <b>${ST.map((t,i)=>S.doc.st[i]?"":i+1).filter(Boolean).join(", ")}</b></li>`:""}${stt?"":"<li>Kies in de stijl-bouwer minstens 1 vakje (bv. een genre).</li>"}</ul></div>`}`};
+function togS(k,x){if(k==="tempo"){S.suno.tempo=S.suno.tempo===x?"":x}else{const a=S.suno[k];const i=a.indexOf(x);i>=0?a.splice(i,1):a.push(x)}save();render()}
+
+/* ============ M10 KIES + DEEL ============ */
+views.m10=()=>`${back("les3","← Terug naar les 3")}<h1>Missie 10 · Kies jullie hit 🎯</h1>
+<div class="card"><h3>🎧 Beluister beide versies</h3><p>Welke past het best in een viering? Is de tekst goed verstaanbaar? Klinkt het refrein als een meezinger?</p>
+<div class="note warn">😕 Niet tevreden? Pas de <b>stijl</b> aan (bv. andere stem of sfeer) en klik opnieuw op Create. Let op: elke poging kost Suno-credits, dus denk eerst goed na!</div></div>
+<div class="card"><h3>🔗 Deel de link van jullie beste versie</h3>
+<ol class="steps"><li>Klik in Suno bij jullie beste versie op de <b>3 puntjes ⋯</b> of op <b>Share</b>.</li><li>Kies <b>Copy link</b>.</li><li>Plak de link hieronder (Ctrl + V).</li></ol>
+<input type="url" placeholder="https://suno.com/song/..." value="${esc(S.link)}" oninput="S.link=this.value;save()">
+<label class="lbl">🏷️ Titel</label><input type="text" value="${esc(S.title)}" oninput="S.title=this.value;save()"></div>
+<button class="btn grn big" onclick="if(!/^https?:\\/\\//.test(S.link.trim())){toast('Plak eerst de link van jullie lied','var(--org)');return}finish('m10',40,'🎯 Hitmaker');go('m11')">Link bewaard → inleveren</button>`;
+
+/* ============ M11 INLEVEREN ============ */
+const ZELF=[["Onze prompt had alle 4 PREP-ingrediënten","🧱"],["We hebben bijgestuurd met een goede vervolgprompt","🔧"],["Ons lied is netjes en past in een viering","✅"],["We werkten goed samen als duo","👥"]];
+function submission(){const n=S.names.filter(Boolean).join(" & ");const L=S.log.map((l,i)=>`${i+1}. [${l.kind} · €${l.amount}] ${l.text}`).join("\n\n");
+return `🎵 MISSIE PAASHIT · INZENDING
+Band: ${S.band}  (${n})
+Titel: ${S.title||"-"}
+Suno-link: ${S.link||"-"}
+Taal: ${S.ing.taal} · Stijl: ${S.ing.stijl.map(strip).join(", ")} · Sfeer: ${S.ing.sfeer.join(", ")}
+Prompt-rekening: €${S.bill} · XP: ${S.xp}
+Leerkracht-stempel: ${S.stempel?"ja":"nee"}
+
+== ALLE PROMPTS ==
+${L||"-"}
+
+== SUNO-STIJL ==
+${styleText()||"-"}
+
+== SONGTEKST ==
+${S.lyrics||"-"}
+
+== ZELFEVALUATIE (1 = nog niet, 3 = top) ==
+${ZELF.map((z,i)=>`${z[0]}: ${S.zelf[i]||"-"}/3`).join("\n")}`}
+views.m11=()=>`${back("les3","← Terug naar les 3")}<h1>Missie 11 · Inleveren 📨</h1>
+<div class="card"><h3>🪞 Hoe deden jullie het?</h3>${ZELF.map((z,i)=>`<div style="margin:12px 0"><b>${z[1]} ${z[0]}</b><div class="chips">${[1,2,3].map(v=>`<button class="chip ${S.zelf[i]===v?"on":""}" onclick="S.zelf[${i}]=${v};save();render()">${["","😕 nog niet","🙂 goed","🤩 top"][v]}</button>`).join("")}</div></div>`).join("")}</div>
+<div class="card"><h3>📨 Inleveren</h3>
+${sendSteps("📋 Maak en kopieer inzendcode")}
+<div class="note small">🔐 De code bevat al jullie werk: alle prompts, de rekening, de songtekst, de stijl en de Suno-link. Jullie leerkracht zet de code om in een rapport.</div>
+<div class="row"><button class="btn yel big" onclick="makeSub()">📋 Maak en kopieer inzendcode</button>${formBtn()}</div>
+${SUBCODE?`<label class="lbl">Jullie inzendcode (al gekopieerd ✅)</label><textarea readonly onfocus="this.select()" style="min-height:90px;font-size:13px">${SUBCODE}</textarea><div class="row" style="margin-top:8px"><button class="btn sm" onclick="copy(SUBCODE)">📋 Nog eens kopiëren</button></div><p class="small mut">Iets veranderd? Klik opnieuw op de gele knop en lever de nieuwe code in.</p>`:""}
+<details style="margin-top:14px"><summary class="mut" style="cursor:pointer">Bekijk wat je inlevert</summary><div class="preview small" style="margin-top:10px">${esc(submission())}</div></details></div>
+${S.done.m11?`<div class="card" style="text-align:center"><div style="font-size:60px">🏆</div><h2>Proficiat, ${esc(S.band)}!</h2><p class="big">${S.xp} XP · prompt-rekening €${S.bill}</p><div>${S.badges.map(b=>`<span class="badge">${b}</span>`).join("")}</div><p>Nu: de <b>Hitparade</b>! Luister met respect naar de andere bands. 🎧</p><button class="btn pink big" onclick="go('m12')">🗳️ Naar het stemmen (missie 12)</button></div>`:""}`;
+
+
+/* ============ INZENDCODE ============ */
+const b64u=buf=>{let b="";const a=new Uint8Array(buf);for(let i=0;i<a.length;i++)b+=String.fromCharCode(a[i]);return btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const ub64u=t=>{t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";const b=atob(t);const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a};
+async function packCode(obj){const raw=new TextEncoder().encode(JSON.stringify(obj));
+ try{if(window.CompressionStream){const cs=new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"));return "#MP2:"+b64u(await new Response(cs).arrayBuffer())+"#"}}catch(e){}
+ return "#MP1:"+b64u(raw)+"#"}
+async function unpackCode(code){const m=code.match(/^#MP([12]):([A-Za-z0-9_-]+)#$/);if(!m)throw 0;let bytes=ub64u(m[2]);
+ if(m[1]==="2"){const ds=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));bytes=new Uint8Array(await new Response(ds).arrayBuffer())}
+ return JSON.parse(new TextDecoder().decode(bytes))}
+function subData(){return {v:1,band:S.band,av:S.avatar,names:S.names,title:S.title,link:S.link,taal:S.ing.taal,stijl:S.ing.stijl.map(strip),sfeer:S.ing.sfeer,ideeen:S.ing.ideeen,
+ bill:S.bill,xp:S.xp,badges:S.badges.length,stempel:S.stempel,log:S.log,style:styleText(),lyrics:S.lyrics,zelf:S.zelf,oor:(S.m1&&S.m1.tries||[]).length,t:new Date().toISOString()}}
+let SUBCODE="";
+async function makeSub(){try{SUBCODE=await packCode(subData());render();copy(SUBCODE);if(!S.done.m11){finish('m11',50,'📨 Afgeleverd');render()}}catch(e){toast("Er ging iets mis. Probeer opnieuw.","var(--red)")}}
+
+const formBtn=()=>FORMS_URL?`<a class="btn pink big" href="${FORMS_URL}" target="_blank" rel="noopener">📨 Open het formulier</a>`:`<button class="btn pink big" onclick="toast('Het formulier is nog niet klaar. Steek je hand op.','var(--org)')">📨 Open het formulier</button>`;
+const sendSteps=k=>FORMS_URL?`<ol class="steps"><li>Klik op <b>${k}</b>.</li><li>Klik op <b>📨 Open het formulier</b>.</li><li>Klik in het vak <b>Plak hier je code</b> en druk <b>Ctrl + V</b>.</li><li>Klik op <b>Verzenden</b>. Klaar! ✅</li></ol>`:`<ol class="steps"><li>Klik op <b>${k}</b>.</li><li>Klik op <b>📨 Open het formulier</b>.</li><li>Klik in het vak <b>Plak hier je code</b> en druk <b>Ctrl + V</b>.</li><li>Klik op <b>Verzenden</b>. Klaar! ✅</li></ol>`;
+/* ============ M12 STEMMEN ============ */
+function voteCode(){const v=S.vote;return `#STEM:${S.band.replace(/[|#:]/g,"").trim()}|${v.own}|${v.pick.join(",")}#`}
+function vTile(i){const v=S.vote;if(!v.own){v.own=i}else if(i===v.own){v.own=0;v.pick=[]}else{const k=v.pick.indexOf(i);if(k>=0)v.pick.splice(k,1);else if(v.pick.length<3)v.pick.push(i);else toast("Je hebt al 3 liedjes gekozen. Klik op een gekozen lied om het weg te halen.","var(--org)")}save();render()}
+views.m12=()=>{S.vote=S.vote||{n:12,own:0,pick:[]};const v=S.vote;const ready=v.own&&v.pick.length===3;
+return `${back("les3","← Terug naar les 3")}<h1>Missie 12 · Stem op je klasgenoten 🗳️</h1>
+<div class="note warn big">👀 Kijk naar het <b>digibord</b>: daar staan alle liedjes met een <b>nummer</b>.</div>
+<div class="card"><h3>1. Hoeveel liedjes staan er op het bord?</h3><div class="row"><button class="btn ghost sm" onclick="S.vote.n=Math.max(2,S.vote.n-1);S.vote.own=0;S.vote.pick=[];save();render()">−</button><span class="fred" style="font-size:34px;min-width:50px;text-align:center">${v.n}</span><button class="btn ghost sm" onclick="S.vote.n=Math.min(40,S.vote.n+1);save();render()">+</button></div></div>
+<div class="card"><h3>${!v.own?"2. Klik op het nummer van <u>jullie eigen</u> lied":"3. Klik nu jullie top 3, in volgorde: eerst 🥇, dan 🥈, dan 🥉"}</h3>
+${v.own?`<p class="mut">Jullie eigen lied is <b>#${v.own}</b> 🔒 (daar kan je niet op stemmen). Verkeerd? Klik er nog eens op.</p>`:""}
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px">${Array.from({length:v.n},(_,k)=>k+1).map(i=>{const own=i===v.own;const pi=v.pick.indexOf(i);
+ return `<button onclick="vTile(${i})" style="height:84px;border-radius:18px;border:3px solid ${own?"#777":pi>=0?"var(--yel)":"var(--line)"};background:${own?"#333":pi>=0?"#ffd23f33":"#16123a"};color:var(--txt);font:700 28px Fredoka;cursor:pointer">${own?"🔒":pi>=0?["🥇","🥈","🥉"][pi]:""}<div style="font-size:22px">#${i}</div></button>`}).join("")}</div></div>
+${ready?`<div class="card"><h3>4. Verstuur jullie stem</h3><div class="preview big" style="text-align:center">🥇 #${v.pick[0]} &nbsp; 🥈 #${v.pick[1]} &nbsp; 🥉 #${v.pick[2]}</div>
+${sendSteps("📋 Kopieer stemcode")}
+<div class="row"><button class="btn yel big" onclick="copy(voteCode());if(!S.done.m12)finish('m12',30,'🗳️ Stemmer')">📋 Kopieer stemcode</button>${formBtn()}</div>
+<p class="small mut" style="margin-top:10px">Jullie code: <code>${esc(voteCode())}</code></p></div>`:""}`};
+
+/* ============ BONUS ============ */
+views.bonus=()=>`${back("les3","← Terug naar les 3")}<h1>🎨 Bonusmissie: albumcover</h1>
+<p class="big">Laat Copilot een hoes tekenen voor jullie lied. Gebruik weer PREP!</p>
+<div class="card"><textarea oninput="S.cover=this.value;save()" placeholder="bv. Jij bent een grafisch ontwerper. Maak een vierkante albumcover voor het lied '${esc(S.title||"…")}'. Toon een zonsopgang boven een schoolplein met lentebloemen. Stijl: kleurrijk en vrolijk. Geen tekst op de afbeelding.">${esc(S.cover)}</textarea>
+<div class="row" style="margin-top:10px"><button class="btn" onclick="copy(S.cover)">📋 Kopieer</button><a class="btn pink" href="${COPILOT_URL}" target="_blank" rel="noopener">🤖 Open Copilot</a><button class="btn yel" onclick="if(!S.cover.trim())return;pay(prepScore([S.cover.length>40?'xxxx':'',/jij bent/i.test(S.cover)?'xxxx':'',/(maak|toon|teken)/i.test(S.cover)?'xxxx':'',/stijl|kleur/i.test(S.cover)?'xxxx':''])===4?0:10,S.cover,'Albumcover');if(!S.done.bonus)finish('bonus',30,'🎨 Designer')">✅ Verstuurd</button></div>
+<p class="small mut">Lukt tekenen niet met jullie Copilot? Geen probleem, dan sla je deze bonus over.</p></div>`;
+
+/* ============ LEERKRACHT ============ */
+const RUB=[
+ ["P · Opdracht","Geen duidelijke opdracht.","Vage opdracht (“maak een lied”).","Duidelijk wat de AI moet maken.","Duidelijk + doel vermeld (lied voor de paasviering)."],
+ ["R · Rol","Geen rol.","Rol, maar past niet bij de opdracht.","Passende rol.","Passende rol met extra info (bv. “voor jongeren”)."],
+ ["E · Expliciete instructies","Geen instructies over vorm.","1 instructie.","Opbouw (refrein/strofen) óf rijm/lengte.","Volledige opbouw + rijm + meezingbaar/lengte."],
+ ["P · Parameters","Geen parameters.","1 à 2 (bv. enkel taal).","3 à 4 (taal, stijl, sfeer, doelgroep).","5 of meer, incl. thema én nette taal."],
+ ["Taal van de prompt","Veel fouten, onduidelijk.","Enkele fouten die het begrip hinderen.","Bijna foutloos en duidelijk.","Foutloos, duidelijk en beknopt."],
+ ["Bijsturen (vervolgprompt)","Geen vervolgprompt.","Vage vervolgprompt (“maak beter”).","1 gerichte vervolgprompt.","2+ gerichte vervolgprompts, resultaat zichtbaar beter."],
+ ["Kritisch & respectvol","Tekst niet nagekeken / ongepast.","Vluchtig nagekeken.","Nette-taal-check volledig gedaan.","Check gedaan én zelf zaken verbeterd."],
+ ["Suno-stijlprompt","Geen stijl.","Enkel een genre.","Genre + 1 à 2 kenmerken.","Genre, stem, sfeer, instrument en/of tempo."]];
+let R;try{R=JSON.parse(localStorage.getItem(RKEY)||"{}")}catch(e){R={}}R.list=R.list||[];R.cur=R.cur||{name:"",sc:{},nota:""};
+function rsave(){try{localStorage.setItem(RKEY,JSON.stringify(R))}catch(e){}}
+const rtot=sc=>Object.values(sc).reduce((a,b)=>a+b,0);
+let LTAB="verloop";
+views.leerkracht=()=>`${back()}<h1>👩‍🏫 Leerkrachtenhoek</h1>
+<div class="tabs">${[["verloop","🗓️ Lesverloop"],["voor","🧰 Voorbereiding"],["inz","📥 Inzendingen"],["rubriek","📊 Rubriek & scores"],["stem","🗳️ Stemming"]].map(([k,t])=>`<button class="chip ${LTAB===k?"on":""}" onclick="LTAB='${k}';render()">${t}</button>`).join("")}<button class="chip" onclick="go('hitparade')">🏆 Hitparade (digibord)</button></div>
+${LTAB==="verloop"?LV():LTAB==="voor"?LVO():LTAB==="inz"?LI():LTAB==="rubriek"?LR():LS()}`;
+const LV=()=>`<div class="card"><h2>Les 1 · Prompt-pro (50')</h2><table>
+<tr><th style="width:90px">Tijd</th><th>Wat</th><th>Materiaal</th></tr>
+<tr><td>5'</td><td><b>Hook:</b> laat het Suno-voorbeeldlied horen en vertel de missie: top 3 → speelplaats → hele school stemt → lied in de paasviering. Duo's vormen.</td><td>PowerPoint (missiedia + Suno-voorbeeld)</td></tr>
+<tr><td>15'</td><td>Klassikaal: wat is AI/een prompt, Google-case oortjes, kenmerken goede prompt, PREP-methode (+ Kahoot).</td><td>PowerPoint</td></tr>
+<tr><td>25'</td><td>Duo's starten de app: bandnaam, missie 1 t/m 4. Rondlopen; prompt-rekening loopt mee.</td><td>App · Copilot</td></tr>
+<tr><td>5'</td><td>Wie werkt volgende les op een andere pc? → <b>bewaarcode</b> kopiëren naar Teams-chat.</td><td>App</td></tr></table></div>
+<div class="card"><h2>Les 2 · Songschrijvers (50')</h2><table>
+<tr><th style="width:90px">Tijd</th><th>Wat</th><th>Materiaal</th></tr>
+<tr><td>5'</td><td>Terugblik PREP; <b>jaarthema “(Wel)kom aan boord - Samen in zee”</b> toelichten; milieu-impact: “elke prompt kost iets”.</td><td>PowerPoint</td></tr>
+<tr><td>10'</td><td>Missie 5: thema, taal, stijl, sfeer kiezen.</td><td>App</td></tr>
+<tr><td>15'</td><td>Missie 6: PREP-prompt bouwen en versturen in Copilot. <b>Dit is de prompt die je beoordeelt.</b></td><td>App · Copilot</td></tr>
+<tr><td>10'</td><td>Missie 7: lied plakken en bijsturen met een vervolgprompt.</td><td>App · Copilot</td></tr>
+<tr><td>10'</td><td>Missie 8: nette-taal-check. Lees het lied, keur goed door <b>zelf</b> de stempelcode te typen op de computer van het duo (het veld toont bolletjes).</td><td>App</td></tr></table></div>
+<div class="card"><h2>Les 3 · Producers + Hitparade (50')</h2><table>
+<tr><th style="width:90px">Tijd</th><th>Wat</th><th>Materiaal</th></tr>
+<tr><td>5'</td><td>Korte demo van Suno (Custom-modus, Lyrics, Styles, Title).</td><td>PowerPoint Suno-dia's</td></tr>
+<tr><td>20'</td><td>Missie 9-11: lied maken, beste versie kiezen, link delen, inleveren. Snelle duo's: bonus albumcover.</td><td>App · Suno · Forms</td></tr>
+<tr><td>20'</td><td><b>Hitparade</b>: per lied ± 1 minuut (refrein) beluisteren via de Hitparade-pagina. Daarna stemt iedereen via Forms (top 3, niet op het eigen lied).</td><td>Hitparade · Forms</td></tr>
+<tr><td>5'</td><td>Uitslag op het podium 🥇🥈🥉. Top 3 gaat naar de speelplaats.</td><td>Hitparade</td></tr></table>
+<div class="note warn">⏱️ Krap? Laat de luisterronde starten bij de 3e les en verplaats de uitslag naar het begin van een volgende les. Met 12 duo's à 1 minuut ben je ± 15 minuten bezig.</div></div>`;
+const LVO=()=>`<div class="card"><h2>🧰 Voorbereiding (± 30 min, vooraf)</h2>
+<label class="check"><input type="checkbox"> <div><b>Copilot testen met een leerlingenaccount.</b> De knop “Open Copilot” gaat naar <code>${COPILOT_URL}</code>. Werkt jullie school met een andere link? Pas bovenaan in het bestand <code>COPILOT_URL</code> aan.</div></label>
+<label class="check"><input type="checkbox"> <div><b>Suno-accounts regelen.</b> Eén account per duo (inloggen kan met Google, Microsoft, Apple of Discord). Test vooraf of het schoolaccount werkt. Controleer de gebruiksvoorwaarden en leeftijdsgrens van Suno en het ICT-beleid van de school.</div></label>
+<label class="check"><input type="checkbox"> <div><b>Suno gratis plan:</b> 50 credits per dag ≈ 10 liedjes (elke Create = 2 versies ≈ 10 credits). Ruim genoeg per duo, maar zeg: “denk na vóór je opnieuw genereert”. Gratis liedjes mogen niet commercieel gebruikt worden (een schoolviering is geen commercieel gebruik). Downloaden is op het gratis plan beperkt of niet mogelijk: werk daarom met <b>deellinks</b>.</div></label>
+<label class="check"><input type="checkbox"> <div><b>Inleverplek maken:</b> een Microsoft Forms met één <b>lang antwoord</b>-veld “Plak hier je code” (gebruik het voor de inzendcodes én de stemcodes). Daarna: Forms-antwoorden openen in Excel → kolom kopiëren → plakken in <b>📥 Inzendingen</b> (of bij <b>🏆 Hitparade → Uitslag</b> voor de stemcodes).</div></label>
+<label class="check"><input type="checkbox"> <div><b>Stemformulier klaarzetten</b> (zie tabblad Stemming).</div></label>
+<label class="check"><input type="checkbox"> <div><b>Koptelefoons</b> voor les 3. Luidsprekers voor de hitparade.</div></label>
+<label class="check"><input type="checkbox"> <div><b>Leerkrachtcode</b>: dezelfde code opent de leerkrachtenhoek, de hitparade én de stempel van missie 8. Typ hem altijd zelf in; zeg hem nooit luidop. Na het sluiten van de browser vraagt de app hem opnieuw.</div></label>
+<div class="note">🔒 <b>Privacy:</b> leerlingen typen geen achternamen, adressen of foto's van personen in Copilot of Suno. De app bewaart alles enkel in de browser van de computer (niets gaat naar een server). Daarom de <b>bewaarcode</b> als ze van pc wisselen.</div>
+<div class="note warn">🅱️ <b>Plan B</b> als Suno niet werkt: laat de duo's hun lied zelf inzingen of rappen op een gratis beat (bv. een instrumentale versie op YouTube), of gebruik één leerkrachtaccount op het digibord en maak de liedjes samen.</div></div>`;
+const LR=()=>{const c=R.cur;return `<div class="card"><h2>📊 Rubriek: correct gebruik van prompts</h2>
+<p class="mut">Klik per criterium op een niveau (0-3). Totaal op 24. Basis: de inzending (alle prompts, vervolgprompts, stijl en songtekst staan erin).</p>
+<div class="row"><input type="text" placeholder="Bandnaam / namen duo" value="${esc(c.name)}" oninput="R.cur.name=this.value;rsave()" style="max-width:420px"></div>
+<table class="rub" style="margin-top:12px"><tr><th>Criterium</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+${RUB.map((r,i)=>`<tr><td><b>${r[0]}</b></td>${[1,2,3,4].map(j=>`<td class="lv ${c.sc[i]===j-1?"on":""}" onclick="R.cur.sc[${i}]=${j-1};rsave();render()">${r[j]}</td>`).join("")}</tr>`).join("")}
+<tr><td><b>Totaal</b></td><td colspan="4" class="big"><b>${rtot(c.sc)} / 24</b> &nbsp; <span class="mut">(= ${(rtot(c.sc)/24*20).toFixed(1)} / 20 · ${Object.keys(c.sc).length}/8 ingevuld)</span></td></tr></table>
+<label class="lbl">Feedback voor het duo</label><textarea oninput="R.cur.nota=this.value;rsave()" style="min-height:70px">${esc(c.nota)}</textarea>
+<div class="row" style="margin-top:12px"><button class="btn grn" onclick="if(!R.cur.name.trim()){toast('Vul een naam in','var(--org)');return}R.list=R.list.filter(x=>x.name!==R.cur.name);R.list.push(JSON.parse(JSON.stringify(R.cur)));R.cur={name:'',sc:{},nota:''};rsave();render();toast('Score bewaard')">💾 Bewaar score</button><button class="btn ghost" onclick="R.cur={name:'',sc:{},nota:''};rsave();render()">Leegmaken</button></div></div>
+<div class="card"><h3>Bewaarde scores (${R.list.length})</h3>${R.list.length?`<table><tr><th>Duo</th>${RUB.map(r=>`<th class="small">${r[0]}</th>`).join("")}<th>/24</th><th>/20</th><th></th></tr>${R.list.map((x,k)=>`<tr><td>${esc(x.name)}</td>${RUB.map((r,i)=>`<td>${x.sc[i]??"-"}</td>`).join("")}<td><b>${rtot(x.sc)}</b></td><td>${(rtot(x.sc)/24*20).toFixed(1)}</td><td><button class="btn sm ghost" onclick="R.cur=JSON.parse(JSON.stringify(R.list[${k}]));rsave();render()">✏️</button></td></tr>`).join("")}</table>
+<div class="row" style="margin-top:12px"><button class="btn" onclick="copy(scoresTSV())">📋 Kopieer naar Excel</button></div>`:`<p class="mut">Nog geen scores.</p>`}
+<p class="small mut">Scores staan enkel in deze browser. Kopieer ze naar Excel als je klaar bent.</p></div>`};
+
+R.subs=R.subs||{};
+async function readSubs(){const t=$("subin").value;const codes=t.match(/#MP[12]:[A-Za-z0-9_-]+#/g)||[];let ok=0,bad=0;
+ for(const c of codes){try{const d=await unpackCode(c);if(!d.band)throw 0;R.subs[d.band.trim().toLowerCase()]=d;ok++}catch(e){bad++}}
+ rsave();toast(codes.length?`${ok} inzending(en) gelezen${bad?`, ${bad} kapot (laat opnieuw kopiëren)`:""}`:"Geen inzendcodes gevonden in de geplakte tekst",ok?"var(--grn)":"var(--red)");render()}
+function prepAuto(t){const n=norm(t||"");return [/schrijf|maak|bedenk|componeer/.test(n),/jij bent|je bent|stel je voor|als een/.test(n),/refrein|strofe|zinnen|rijm|bridge|titel|regel|couplet/.test(n),/taal|stijl|sfeer|thema|leerling|jaar|jongeren|nederlands|engels/.test(n)]}
+function subsToHit(){const L=Object.values(R.subs);if(!L.length)return;H.songs=L.map(d=>({band:d.band,title:d.title||"",link:d.link||"",pts:0}));H.reveal=false;hsave();toast(`${L.length} liedjes in de Hitparade gezet`);}
+function gradeSub(k){const d=R.subs[k];const ex=R.list.find(x=>x.name===d.band);R.cur=ex?JSON.parse(JSON.stringify(ex)):{name:d.band,sc:{},nota:""};rsave();LTAB="rubriek";render()}
+let OPENSUB="";
+const LI=()=>{const L=Object.entries(R.subs).sort((a,b)=>a[1].band.localeCompare(b[1].band));return `<div class="card"><h2>📥 Inzendingen lezen</h2>
+<p>Plak hieronder de inzendcodes van de leerlingen. Je mag <b>alles in één keer</b> plakken, bv. de volledige kolom uit Forms/Excel. De app zoekt zelf de codes eruit.</p>
+<textarea id="subin" style="min-height:120px" placeholder="Plak hier (Ctrl + V)…"></textarea>
+<div class="row" style="margin-top:10px"><button class="btn grn" onclick="readSubs()">📥 Lees inzendingen</button>${L.length?`<button class="btn" onclick="subsToHit();LTAB='inz';go('hitparade')">🏆 Zet alle ${L.length} liedjes in de Hitparade</button><button class="btn ghost sm" onclick="R.subs={};rsave();render()">🗑️ Alles wissen</button>`:""}</div></div>
+${L.length?`<div class="card"><h3>Overzicht (${L.length} duo's)</h3><table><tr><th>Band</th><th>Leerlingen</th><th>Titel</th><th>Prompts</th><th>Rekening</th><th>Stempel</th><th>Suno</th><th>Rubriek</th><th></th></tr>
+${L.map(([k,d])=>{const sc=R.list.find(x=>x.name===d.band);return `<tr><td><b>${esc(d.av||"")} ${esc(d.band)}</b></td><td>${esc((d.names||[]).filter(Boolean).join(" & "))}</td><td>${esc(d.title||"-")}</td><td>${(d.log||[]).length}</td><td>€${d.bill}</td><td>${d.stempel?"✅":"❌"}</td><td>${d.link?`<a href="${esc(d.link)}" target="_blank" rel="noopener">🎵</a>`:"-"}</td><td>${sc?`<b>${rtot(sc.sc)}/24</b>`:"-"}</td><td><button class="btn sm" onclick="OPENSUB=OPENSUB==='${k.replace(/'/g,"\\'")}'?'':'${k.replace(/'/g,"\\'")}';render()">${OPENSUB===k?"Sluit":"Rapport"}</button></td></tr>`}).join("")}</table></div>`:""}
+${OPENSUB&&R.subs[OPENSUB]?subReport(OPENSUB):""}`};
+function subReport(k){const d=R.subs[k];const lied=(d.log||[]).filter(l=>l.kind==="Lied-prompt");const main=lied.length?lied[lied.length-1].text:"";const pa=prepAuto(main);
+ const kc={"Proefrit":"#33d6ff","Oortjes":"#33d6ff","Lied-prompt":"#ff5fd2","Vervolgprompt":"#ffd23f","Albumcover":"#3ddc84"};
+ return `<div class="card" style="border-color:var(--cyan)"><div class="row"><div style="font-size:46px">${esc(d.av||"🎵")}</div><div><h2 style="margin:0">${esc(d.band)}</h2><div class="mut">${esc((d.names||[]).filter(Boolean).join(" & "))} · ingeleverd ${d.t?new Date(d.t).toLocaleString("nl-BE"):""}</div></div>
+ <div style="margin-left:auto" class="row"><button class="btn yel" onclick="gradeSub('${k.replace(/'/g,"\\'")}')">📊 Beoordeel met rubriek</button></div></div>
+ <div class="grid g4" style="margin:16px 0">${[["🎵",d.title||"-","titel"],["💶","€"+d.bill,"prompt-rekening"],["💬",(d.log||[]).length,"prompts verstuurd"],["🎧",d.oor||0,"beurten oortjes-opdracht"],["⭐",d.xp,"XP"],[d.stempel?"✅":"❌",d.stempel?"ja":"nee","stempel nette taal"]].map(x=>`<div class="card" style="margin:0;text-align:center"><div style="font-size:26px">${x[0]}</div><div class="fred" style="font-size:22px">${esc(x[1])}</div><div class="small mut">${x[2]}</div></div>`).join("")}</div>
+ <div class="row">${d.link?`<a class="btn pink" href="${esc(d.link)}" target="_blank" rel="noopener">🎵 Beluister in Suno</a>`:`<span class="mut">Geen Suno-link ingeleverd.</span>`}<span class="mut small">Taal: ${esc(d.taal||"-")} · Stijl: ${esc((d.stijl||[]).join(", ")||"-")} · Sfeer: ${esc((d.sfeer||[]).join(", ")||"-")} · Woorden: ${esc((d.ideeen||[]).join(", ")||"-")}</span></div>
+ <h3 style="margin-top:20px">⭐ De lied-prompt (beoordeel deze)</h3>${main?`<div class="meter">${["P · opdracht","R · rol","E · instructies","P · parameters"].map((n,j)=>`<div class="${pa[j]?"ok m"+(j+1):""}" style="font-size:14px">${pa[j]?"✓":"?"} ${n}</div>`).join("")}</div><p class="small mut">Automatische hulp op trefwoorden; jouw oordeel telt.</p><div class="preview">${esc(main)}</div>`:`<p class="mut">Geen lied-prompt gevonden.</p>`}
+ <h3 style="margin-top:20px">💬 Alle prompts in volgorde</h3>${(d.log||[]).map((l,i)=>`<div style="display:flex;gap:10px;margin:8px 0"><span class="tag" style="background:${kc[l.kind]||"#888"};color:#1b1640;height:fit-content">${i+1}. ${esc(l.kind)}</span><div class="preview small" style="flex:1;min-height:0;padding:10px">${esc(l.text)}</div><b style="width:44px;text-align:right">€${l.amount}</b></div>`).join("")||`<p class="mut">Geen prompts.</p>`}
+ <h3 style="margin-top:20px">🎚️ Suno-stijl</h3><div class="preview small" style="min-height:0">${esc(d.style||"-")}</div>
+ <details style="margin-top:16px" open><summary class="fred" style="cursor:pointer;font-size:20px">📝 Songtekst</summary><div class="preview" style="margin-top:8px;max-height:420px;overflow:auto">${hlBad(d.lyrics||"-")}</div></details>
+ <h3 style="margin-top:20px">🪞 Zelfevaluatie</h3>${ZELF.map((z,i)=>`<div>${z[1]} ${z[0]}: <b>${["-","😕 nog niet","🙂 goed","🤩 top"][(d.zelf||{})[i]||0]}</b></div>`).join("")}</div>`}
+
+function scoresTSV(){return ["Duo\t"+RUB.map(r=>r[0]).join("\t")+"\tTotaal/24\tOp 20\tFeedback",...R.list.map(x=>x.name+"\t"+RUB.map((r,i)=>x.sc[i]??"").join("\t")+"\t"+rtot(x.sc)+"\t"+(rtot(x.sc)/24*20).toFixed(1).replace(".",",")+"\t"+(x.nota||"").replace(/\s+/g," "))].join("\n")}
+const LS=()=>`<div class="card"><h2>🗳️ Stemming in de klas (in de app)</h2>
+<ol class="steps"><li>Lees alle inzendcodes in bij <b>📥 Inzendingen</b> en klik op <b>🏆 Zet alle liedjes in de Hitparade</b>. Tip: loot daarna de volgorde.</li>
+<li>Speel de liedjes af via <b>🏆 Hitparade → Afspelen</b> (timer van 1 minuut per lied).</li>
+<li>Open <b>Stemmen</b> op het digibord: daar staan alle liedjes met hun <b>nummer</b>. De leerlingen openen in hun app <b>Missie 12</b>, klikken het nummer van hun eigen lied en daarna hun top 3.</li>
+<li>Ze kopiëren hun <b>stemcode</b> en plakken die in het formulier.</li>
+<li>Kopieer alle codes in één keer en plak ze bij <b>Uitslag → Stemcodes tellen</b>. De app telt 3-2-1 punten, negeert stemmen op het eigen lied en dubbele stemmen, en toont het podium.</li></ol></div>
+<div class="card"><h2>🏫 Schoolbrede stemming (speelplaats)</h2>
+<ol class="steps"><li>Maak een tweede Forms “Kies het paaslied!” met één <b>Keuze</b>-vraag: lied A, B of C. Zet “één antwoord per persoon” aan.</li>
+<li>Speel de 3 liedjes op de speelplaats (bv. over 3 speeltijden, 1 per dag) of in de klassen via Smartschool/Teams.</li>
+<li>Hang een affiche met de <b>QR-code</b> (maak hem op de Hitparade-pagina) bij de ingang, of laat leerlingen stemmen in de klas.</li>
+<li>Maak de winnaar bekend… en het lied klinkt in de paasviering! 🎉</li></ol>
+<div class="note">💡 De Hitparade-pagina heeft ook een speelplaatsmodus: zet alleen de 3 finalisten in de lijst.</div></div>`;
+
+/* ============ HITPARADE ============ */
+let H;try{H=JSON.parse(localStorage.getItem(HKEY)||"{}")}catch(e){H={}}H.songs=H.songs||[];H.i=H.i||0;H.mode=H.mode||"lijst";H.forms=H.forms||"";
+function hsave(){try{localStorage.setItem(HKEY,JSON.stringify(H))}catch(e){}}
+let TIMER=null,TLEFT=60;
+views.hitparade=()=>{clearInterval(TIMER);TIMER=null;TLEFT=60;
+ const tabs=`<div class="tabs">${[["lijst","📝 Lijst"],["play","▶️ Afspelen"],["stem","🗳️ Stemmen"],["uitslag","🏆 Uitslag"]].map(([k,t])=>`<button class="chip ${H.mode===k?"on":""}" onclick="H.mode='${k}';hsave();render()">${t}</button>`).join("")}</div>`;
+ if(H.mode==="lijst")return `${back("leerkracht","← Leerkrachtenhoek")}<h1>🏆 Hitparade</h1>${tabs}<div class="card"><p>Plak per duo de <b>bandnaam</b>, <b>titel</b> en <b>Suno-link</b> (uit de inzendingen). Alles blijft bewaard in deze browser.</p>
+<table><tr><th>#</th><th>Band</th><th>Titel</th><th>Suno-link</th><th></th></tr>${H.songs.map((s,i)=>`<tr><td><b>${i+1}</b></td><td><input type="text" value="${esc(s.band)}" oninput="H.songs[${i}].band=this.value;hsave()"></td><td><input type="text" value="${esc(s.title)}" oninput="H.songs[${i}].title=this.value;hsave()"></td><td><input type="url" value="${esc(s.link)}" oninput="H.songs[${i}].link=this.value;hsave()"></td><td><button class="btn sm ghost" onclick="H.songs.splice(${i},1);hsave();render()">🗑️</button></td></tr>`).join("")}</table>
+<div class="row" style="margin-top:12px"><button class="btn" onclick="H.songs.push({band:'',title:'',link:'',pts:0});hsave();render()">+ Lied toevoegen</button><button class="btn ghost" onclick="for(let i=H.songs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[H.songs[i],H.songs[j]]=[H.songs[j],H.songs[i]]}hsave();render();toast('Volgorde geloot 🎲')">🎲 Loot de volgorde</button><button class="btn yel" onclick="H.mode='play';H.i=0;hsave();render()">▶️ Start hitparade</button></div></div>`;
+ if(H.mode==="play"){const s=H.songs[H.i];if(!s)return `${back("leerkracht","← Leerkrachtenhoek")}<h1>🏆 Hitparade</h1>${tabs}<div class="card">Nog geen liedjes in de lijst.</div>`;
+  return `${back("leerkracht","← Leerkrachtenhoek")}${tabs}<div class="card stage"><div class="mut big">Lied ${H.i+1} van ${H.songs.length}</div><div class="nr">#${H.i+1}</div><div class="ti">${esc(s.title||"Zonder titel")}</div><div class="big">door <b>${esc(s.band||"?")}</b></div>
+  <div class="row" style="justify-content:center;margin:22px 0">${s.link?`<a class="btn pink big" href="${esc(s.link)}" target="_blank" rel="noopener">🎵 Open lied in Suno</a>`:`<span class="mut">Geen link</span>`}</div>
+  <div class="timer" id="tm">1:00</div><div class="row" style="justify-content:center"><button class="btn sm" onclick="startT()">⏱️ Start 1 minuut</button></div>
+  <div class="row" style="justify-content:center;margin-top:26px"><button class="btn ghost" ${H.i?"":"disabled"} onclick="H.i--;hsave();render()">← Vorige</button>${H.i<H.songs.length-1?`<button class="btn yel" onclick="H.i++;hsave();render()">Volgende →</button>`:`<button class="btn grn" onclick="H.mode='stem';hsave();render()">🗳️ Naar de stemming</button>`}</div>
+  <p class="mut small">Tip: het lied opent in een nieuw tabblad. Klik daar op ▶️ en kom terug naar dit tabblad.</p></div>`}
+ if(H.mode==="stem")return `${back("leerkracht","← Leerkrachtenhoek")}${tabs}<div class="card stage"><h1>🗳️ Tijd om te stemmen!</h1>
+ <p class="big">Open jullie app → <b>Les 3</b> → <b>Missie 12 · Stemmen</b>.<br>Er zijn <b>${H.songs.length}</b> liedjes. Kies je <b>top 3</b>, niet je eigen lied.<br>Kopieer je stemcode en plak hem in het formulier.</p>
+ <input type="url" placeholder="(optioneel) link van je Forms-formulier om codes te verzamelen" value="${esc(H.forms)}" onchange="H.forms=this.value;hsave();render()" style="max-width:640px">
+ <div style="margin-top:20px" id="qrbox"></div>${H.forms?`<p style="word-break:break-all">${esc(H.forms)}</p>`:""}
+ <div class="grid g3" style="margin-top:20px;text-align:left">${H.songs.map((s,i)=>`<div class="card" style="margin:0;font-size:22px"><b class="fred" style="color:var(--yel);font-size:30px">#${i+1}</b> ${esc(s.title)} <span class="mut small">· ${esc(s.band)}</span></div>`).join("")}</div></div>`;
+ const sorted=H.songs.map((s,i)=>({...s,i})).sort((a,b)=>(b.pts||0)-(a.pts||0));const t=sorted.slice(0,3);
+ return `${back("leerkracht","← Leerkrachtenhoek")}${tabs}<div class="card"><h2>🧮 Stemcodes tellen</h2><p>Plak hier alle stemcodes in één keer (bv. de kolom uit Forms/Excel). 🥇 = 3 punten, 🥈 = 2, 🥉 = 1.</p>
+ <textarea id="votein" style="min-height:110px" placeholder="Plak hier (Ctrl + V)…"></textarea>
+ <div class="row" style="margin-top:10px"><button class="btn grn" onclick="countVotes()">🧮 Tel de stemmen</button></div>${H.vrep||""}</div>
+ <div class="card"><h2>Punten</h2><p class="mut">Worden automatisch ingevuld na het tellen. Je mag ze aanpassen.</p>
+ <div class="grid g3">${H.songs.map((s,i)=>`<div><label class="lbl">#${i+1} ${esc(s.title||s.band)}</label><input type="number" min="0" value="${s.pts||0}" onchange="H.songs[${i}].pts=+this.value;hsave()"></div>`).join("")}</div>
+ <div class="row" style="margin-top:14px"><button class="btn yel big" onclick="H.reveal=true;hsave();render();confetti(80)">🥁 Toon het podium</button></div></div>
+ ${H.reveal&&t.length?`<div class="podium">${[1,0,2].filter(k=>t[k]).map(k=>`<div class="p${k+1}"><div class="m">${["🥇","🥈","🥉"][k]}</div><div class="fred" style="font-size:22px">${esc(t[k].title||"?")}</div><div>${esc(t[k].band)}</div><div>${t[k].pts||0} ptn</div></div>`).join("")}</div><p class="big" style="text-align:center">Deze 3 liedjes gaan naar de <b>speelplaats</b>! 🎉</p>`:""}`};
+views.hitparade.after=()=>{if(H.mode==="stem"&&H.forms&&window.QRCode){try{new QRCode($("qrbox"),{text:H.forms,width:240,height:240});$("qrbox").classList.add("qr")}catch(e){}}};
+function countVotes(){const t=$("votein").value;const re=/#STEM:([^|#]{1,40})\|(\d+)\|(\d+),(\d+),(\d+)#/g;let m;const byBand={};const bad=[];const N=H.songs.length;
+ while((m=re.exec(t))){const band=m[1].trim();const own=+m[2];const p=[+m[3],+m[4],+m[5]];
+  if(new Set(p).size<3||p.includes(own)||p.some(x=>x<1||x>N)){bad.push(band);continue}byBand[band.toLowerCase()]={band,own,p}}
+ const V=Object.values(byBand);H.songs.forEach(s=>s.pts=0);V.forEach(v=>v.p.forEach((x,k)=>{H.songs[x-1].pts+=3-k}));
+ H.vrep=`<div class="note ${V.length?"good":"warn"}" style="margin-top:12px">✅ <b>${V.length}</b> geldige stem(men) geteld${bad.length?` · ❌ ${bad.length} ongeldig (${esc(bad.join(", "))}: dubbel nummer, eigen lied of nummer bestaat niet)`:""}. Dubbele stemmen van dezelfde band tellen maar 1 keer (de laatste).<br><span class="small">Gestemd: ${esc(V.map(v=>v.band).join(", ")||"-")}</span></div>`;
+ H.reveal=false;hsave();render();toast(`${V.length} stemmen geteld`)}
+function startT(){clearInterval(TIMER);TLEFT=60;const f=()=>{const el=$("tm");if(!el){clearInterval(TIMER);return}el.textContent=`${Math.floor(TLEFT/60)}:${String(TLEFT%60).padStart(2,"0")}`;el.style.color=TLEFT<=10?"var(--red)":"var(--cyan)";if(TLEFT<=0){clearInterval(TIMER);el.textContent="⏰ Tijd!"}TLEFT--};f();TIMER=setInterval(f,1000)}
+
+/* ============ GENERIEKE MISSIE-ROUTES ============ */
+render();
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+</script>
+</body>
+</html>
