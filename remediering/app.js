@@ -116,10 +116,10 @@
     veld.onkeydown = (e) => { if (e.key === "Enter") ga(); };
   }
 
-  function toonWelkom(c) {
+  function toonWelkom(c, test) {
     app.innerHTML = `
       <div class="kaart">
-        ${c.naam ? `<h2>Hallo ${esc(c.naam.split(" ")[0])}!</h2><p>Ben jij <b>${esc(c.naam)}</b>?</p>` : `<h2>Welkom!</h2><label for="nm">Typ je voornaam en achternaam</label><input type="text" id="nm" autocomplete="off">`}
+        ${c.naam ? `<h2>Hallo ${esc(c.naam.split(" ")[0])}!</h2><p>Ben jij <b>${esc(c.naam)}</b>?</p>` : `<h2>Welkom!</h2>${test ? '<p class="klein-tekst">Test-leerling: typ de naam die je in je bestandsnamen en mappen gebruikt. De app controleert die naam.</p>' : ""}<label for="nm">Typ je voornaam en achternaam</label><input type="text" id="nm" autocomplete="off">`}
         <p><button id="start">${c.naam ? "Ja, starten" : "Starten"}</button> ${c.naam ? '<button class="tweede" id="nee">Nee, andere code</button>' : ""}</p>
       </div>
       <div class="kaart">
@@ -161,8 +161,8 @@
     document.getElementById("test").onclick = () => {
       sleutel = "rem-warme-kerst-" + c.h;
       try { st = JSON.parse(localStorage.getItem(sleutel)); } catch (e) {}
-      if (!st || st.versie !== VERSIE) { st = leeg(c.h, "Test Leerkracht"); bewaar(); }
-      toonModule();
+      if (st && st.versie === VERSIE && st.naam !== "Test Leerkracht") { toonModule(); return; }
+      toonWelkom({ h: c.h, naam: "" }, true);
     };
     document.getElementById("terug").onclick = () => toonCode();
   }

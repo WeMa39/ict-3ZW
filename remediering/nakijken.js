@@ -29,7 +29,8 @@
     const naamOk = bevatNaam(bn, st.naam);
     const klasOk = bn.startsWith(norm(st.klas));
     if (bn.includes(kern) && naamOk && klasOk) return r(2, ["Bestandsnaam is in orde."]);
-    if (bn.includes(kern)) return r(1, [`De bestandsnaam "${bestand}" is bijna goed. De afspraak is ${st.klas}_${deelNaam}_voornaam_achternaam.`]);
+    if (bn.includes(kern) && !naamOk) return r(1, [`In de bestandsnaam "${bestand}" vind ik de naam ${st.naam} niet. De afspraak is ${st.klas}_${deelNaam}_voornaam_achternaam.`]);
+    if (bn.includes(kern)) return r(1, [`De bestandsnaam "${bestand}" begint niet met ${st.klas}. De afspraak is ${st.klas}_${deelNaam}_voornaam_achternaam.`]);
     return r(0, [`De bestandsnaam "${bestand}" volgt de afspraak niet: ${st.klas}_${deelNaam}_voornaam_achternaam.`]);
   }
 
@@ -56,6 +57,7 @@
       const fb = []; let ok = 0;
       const h = norm(hoofd);
       if (h.includes("warme kerst") && bevatNaam(h, st.naam)) ok++;
+      else if (h.includes("warme kerst")) fb.push(`Je hoofdmap heet "${hoofd}", maar ik vind er de naam ${st.naam} niet in. De afspraak is ${st.klas}_Warme Kerst_voornaam_achternaam.`);
       else fb.push(`Je hoofdmap heet "${hoofd}". De afspraak is ${st.klas}_Warme Kerst_voornaam_achternaam. Kies je map, niet een submap.`);
       const subs = ["Affiches", "Foto's", "Lijsten", "Planning", "Brieven"];
       const mist = subs.filter((s) => !inMap[norm(s)]);
