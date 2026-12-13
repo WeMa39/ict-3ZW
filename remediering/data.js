@@ -5,7 +5,7 @@
 
 // Link naar jouw Microsoft Form (met een vraag "Bestand uploaden") om rapporten in te leveren.
 // Laat leeg ("") als de leerlingen hun rapport op een andere manier inleveren.
-const INLEVERLINK = "";
+const INLEVERLINK = "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=wH3qjxKF_Eq-VW1TfMsk0dTXxUbVzpNFlRWpZdO0ecpUQzRWQjcxTUJHOEIwSVY0RktaNFo5N0RWSi4u";
 
 // Marges volgens de NBN-norm, in cm. Pas aan als jij andere waarden aanleert.
 const MARGES = { boven: 2, onder: 2, links: 2, rechts: 2 };
