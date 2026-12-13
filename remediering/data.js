@@ -72,13 +72,13 @@ const K = (l, i, acc, extra) => Object.assign({ l, i, acc }, extra || {});
 const KK = (l, i, acc, extra) => Object.assign({ l, i, acc, klein: true }, extra || {});
 const VELD = (l, acc, extra) => Object.assign({ soort: "veld", l, acc }, extra || {});
 const G = (naam, knoppen, rij) => ({ naam, knoppen, rij });
-const W_TABS = ["Bestand", "Start", "Invoegen", "Tekenen", "Ontwerpen", "Indeling", "Verwijzingen", "Controleren", "Beeld", "Tabelontwerp", "Indeling "];
+const W_TABS = ["Bestand", "Start", "Invoegen", "Tekenen", "Ontwerpen", "Indeling", "Verwijzingen", "Controleren", "Beeld", "Tabelontwerp", "Indeling van tabel"];
 const WLINT = (tab, groepen, uitleg) => ({ app: "word", type: "lint", tab, tabs: W_TABS, groepen, uitleg, bestand: "3ZW_…_voornaam_achternaam" });
 const INDELING_PAGINA = (a) => WLINT("Indeling", [
   G("Pagina-instelling", [K("Marges", "▭", a.marges, { menu: true }), K("Afdrukstand", "⤾", a.stand, { menu: true }), K("Formaat", "📄", a.formaat, { menu: true }), K("Kolommen", "▥")]),
   G("Alinea", [VELD("Inspringen 0 cm"), VELD("Afstand 0 pt")], true),
 ], a.uitleg);
-const INDELING_TABEL = (a) => WLINT("Indeling ", [
+const INDELING_TABEL = (a) => WLINT("Indeling van tabel", [
   G("Samenvoegen", [K("Cellen samenvoegen", "⊞", a.samen), KK("Cellen splitsen", "⊟")]),
   G("Celgrootte", [VELD("Hoogte: 1 cm", a.hoogte, { w: 110 }), VELD("Breedte: 3 cm", a.breedte, { w: 110 })], true),
   G("Uitlijning", [K("▦", "", a.uitlijn, { l: "▦ Centreren" }), K("Tekstrichting", "⇅", a.richting)]),
@@ -292,8 +292,8 @@ const MODULES = [
         uitleg: [
           "Klik op <b>Invoegen</b> → <b>Tabel</b> en kies <b>3 kolommen</b> en <b>4 rijen</b>.",
           {
-            t: "Klik in kolom 1. Ga naar het tabblad <b>Indeling</b> (helemaal rechts, bij de tabel) en vul bij <b>Breedte</b> 8 cm in. Doe hetzelfde voor kolom 2 (9 cm) en kolom 3 (8 cm).",
-            b: INDELING_TABEL({ breedte: 1, uitleg: "Indeling (tabel) → Breedte (1)." }),
+            t: "Klik in kolom 1. Ga naar het tabblad <b>Indeling van tabel</b> (helemaal rechts) en vul bij <b>Breedte</b> 8 cm in. Doe hetzelfde voor kolom 2 (9 cm) en kolom 3 (8 cm).",
+            b: INDELING_TABEL({ breedte: 1, uitleg: "Indeling van tabel → Breedte (1)." }),
           },
           "Kolom 1 = 8 cm · Kolom 2 = 9 cm · Kolom 3 = 8 cm",
         ],
@@ -305,12 +305,12 @@ const MODULES = [
         titel: "Voeg kolom 1 samen en plaats een kerstprent",
         uitleg: [
           {
-            t: "Selecteer de 4 cellen van kolom 1. Klik op <b>Indeling</b> → <b>Cellen samenvoegen</b>.",
-            b: INDELING_TABEL({ samen: 1, uitleg: "Indeling (tabel) → Cellen samenvoegen (1)." }),
+            t: "Selecteer de 4 cellen van kolom 1. Klik op <b>Indeling van tabel</b> → <b>Cellen samenvoegen</b>.",
+            b: INDELING_TABEL({ samen: 1, uitleg: "Indeling van tabel → Cellen samenvoegen (1)." }),
           },
           "Download hieronder de prent <b>kerstkrans.png</b>. Klik in de samengevoegde cel en kies <b>Invoegen</b> → <b>Afbeeldingen</b> → <b>Dit apparaat</b>. Open je map Downloads en kies de prent.",
-          "Klik op de prent. Ga naar <b>Afbeeldingsopmaak</b> en zet de <b>breedte</b> op <b>7 cm</b>.",
-          "Zorg dat de prent te allen tijde in het midden van de cel staat: klik in de cel, ga naar <b>Indeling</b> en klik bij <b>Uitlijning</b> op het middelste vakje (<b>Centreren</b>).",
+          "Klik op de prent. Ga naar <b>Afbeeldingsindeling</b> en zet de <b>breedte</b> op <b>7 cm</b>.",
+          "Zorg dat de prent te allen tijde in het midden van de cel staat: klik in de cel, ga naar <b>Indeling van tabel</b> en klik bij <b>Uitlijning</b> op het middelste vakje (<b>Centreren</b>).",
         ],
         type: "prenten",
         bestanden: UITNODIGING_PRENT,
@@ -324,7 +324,7 @@ const MODULES = [
           "Voeg in rij 1 de cellen van kolom 2 en 3 samen.",
           "Typ in deze cel <b>Warme Kerst</b>, druk op <b>Enter</b> en typ <b>Uitnodiging</b>. De twee woorden staan nu onder elkaar.",
           "Kies een passend lettertype en een tekengrootte van minstens <b>28 pt</b>.",
-          "Zet de titel horizontaal en verticaal in het midden (Indeling → Uitlijning → Centreren).",
+          "Zet de titel horizontaal en verticaal in het midden (Indeling van tabel → Uitlijning → Centreren).",
           "Klik in rij 1 en zet bij <b>Hoogte</b> <b>4 cm</b>.",
         ],
         check: ["De titel staat op 2 regels in het midden van de samengevoegde cel.", "De tekst is minstens 28 pt en rij 1 is 4 cm hoog."],
@@ -441,8 +441,8 @@ const MODULES = [
         titel: "Maak vierkante kaartjes",
         uitleg: [
           {
-            t: "Selecteer alle rijen en zet bij <b>Indeling</b> → <b>Hoogte</b> <b>3,5 cm</b>.",
-            b: INDELING_TABEL({ hoogte: 1, uitleg: "Indeling (tabel) → Hoogte (1)." }),
+            t: "Selecteer alle rijen en zet bij <b>Indeling van tabel</b> → <b>Hoogte</b> <b>3,5 cm</b>.",
+            b: INDELING_TABEL({ hoogte: 1, uitleg: "Indeling van tabel → Hoogte (1)." }),
           },
           "Nu zijn de kaartjes in kolom 2 tot 5 mooie vierkantjes van 3,5 op 3,5 cm.",
         ],
@@ -457,8 +457,8 @@ const MODULES = [
           "Voeg de 4 cellen van kolom 1 samen.",
           "Typ in deze cel: <b>KERSTMEMORIE</b>.",
           {
-            t: "<b>Nieuw:</b> wijzig de tekstrichting zodat de tekst van onder naar boven loopt: <b>Indeling</b> → <b>Tekstrichting</b>. Klik tot de tekst van onder naar boven staat.",
-            b: INDELING_TABEL({ richting: 1, uitleg: "Indeling (tabel) → Tekstrichting (1)." }),
+            t: "<b>Nieuw:</b> wijzig de tekstrichting zodat de tekst van onder naar boven loopt: <b>Indeling van tabel</b> → <b>Tekstrichting</b>. Klik tot de tekst van onder naar boven staat.",
+            b: INDELING_TABEL({ richting: 1, uitleg: "Indeling van tabel → Tekstrichting (1)." }),
           },
           "Maak de tekst <b>vet</b>, <b>20 pt</b> en zet hem horizontaal en verticaal in het midden.",
         ],
@@ -472,7 +472,7 @@ const MODULES = [
           "Download hieronder de 8 kerstprenten. Ze komen in je map Downloads.",
           "Klik in rij 1, kolom 2. Kies <b>Invoegen</b> → <b>Afbeeldingen</b> → <b>Dit apparaat</b> en kies <b>kerstboom.png</b>.",
           "Plaats zo de 8 prenten in <b>rij 1 en 2</b>: één prent per vakje.",
-          "Geef elke prent een <b>hoogte van 2,5 cm</b> (Afbeeldingsopmaak → Hoogte).",
+          "Geef elke prent een <b>hoogte van 2,5 cm</b> (Afbeeldingsindeling → Hoogte).",
           "Zorg dat alle prenten horizontaal en verticaal in het midden van hun vakje staan.",
         ],
         type: "prenten",
@@ -488,10 +488,10 @@ const MODULES = [
           "Typ in <b>rij 3 en 4</b> de 8 woorden die bij de prenten horen, één woord per vakje:",
           MEMO.map((m) => `<b>${m.woord}</b>`).join(" · "),
           "Zet de woorden niet onder hun prent, maar husselen mag: anders is het spel te makkelijk!",
-          "Maak de woorden <b>vet</b> en <b>16 pt</b>. Zet ze horizontaal en verticaal in het midden.",
+          "Maak de woorden <b>vet</b> en <b>15 pt</b>. Zet ze horizontaal en verticaal in het midden.",
         ],
-        check: ["De 8 woorden staan in rij 3 en 4, juist gespeld.", "Vet, 16 pt en in het midden."],
-        criterium: "Automatisch: 8 juiste woorden in rij 3 en 4, vet, 16 pt, gecentreerd.",
+        check: ["De 8 woorden staan in rij 3 en 4, juist gespeld.", "Vet, 15 pt en in het midden."],
+        criterium: "Automatisch: 8 juiste woorden in rij 3 en 4, vet, 15 pt, gecentreerd.",
       },
       {
         id: "B8",

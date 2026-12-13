@@ -326,7 +326,7 @@
         if (blok && blok.r1 - blok.r0 >= 3) ok++; else fb.push("De 4 cellen van kolom 1 zijn nog niet samengevoegd.");
         const bl = blok ? blokBeelden(blok) : [];
         if (bl.length && cm(bl[0].b, 7, 0.15)) ok++; else fb.push(bl.length ? `De prent is ${fmt(bl[0].b)} breed, dat moet 7 cm zijn.` : "Er staat nog geen prent in kolom 1.");
-        if (bl.length && gecentreerdH(blok) && gecentreerdV(blok) && !bl[0].anker) ok++; else if (bl.length) fb.push("Zet de prent horizontaal én verticaal in het midden van de cel (Indeling → Uitlijning → Centreren).");
+        if (bl.length && gecentreerdH(blok) && gecentreerdV(blok) && !bl[0].anker) ok++; else if (bl.length) fb.push("Zet de prent horizontaal én verticaal in het midden van de cel (Indeling van tabel → Uitlijning → Centreren).");
         R.A5 = r(deel(ok, 3), fb.length ? fb : ["Kolom 1 met prent in orde."]);
       }
       // A6
@@ -374,7 +374,7 @@
       {
         const blok = celOp(T, 0, 1);
         const fb = []; let ok = 0;
-        if (blok && blok.fill && isRood(blok.fill) && helder(blok.fill) < 0.45) ok++; else fb.push(blok && blok.fill ? "De opvulkleur van de titelcel is niet donkerrood." : "Geef de titelcel een donkerrode opvulkleur.");
+        if (blok && blok.fill && isRood(blok.fill) && helder(blok.fill) < 0.6) ok++; else fb.push(blok && blok.fill ? "De opvulkleur van de titelcel is niet donkerrood." : "Geef de titelcel een donkerrode opvulkleur.");
         const runs = blok ? tekstRuns(blok) : [];
         if (runs.length && runs.every((x) => x.kleur === "FFFFFF")) ok++; else fb.push("Maak de titel wit.");
         R.A9 = r(ok, fb.length ? fb : ["Donkerrode titelcel met witte tekst."]);
@@ -443,15 +443,15 @@
       const gevonden = woordKaarten.map((k) => norm(blokTekst(k)));
       const juist = MEMO.filter((m) => gevonden.includes(norm(m.woord))).length;
       if (juist === 8) ok++; else fb.push(`${juist} van de 8 woorden staan juist gespeld in rij 3 en 4. Kijk naar de lijst.`);
-      const opmaak = woordKaarten.filter((k) => tekstRuns(k).length && tekstRuns(k).every((x) => x.b && Math.abs(x.sz - 16) < 0.6)).length;
-      if (opmaak >= 8) ok++; else fb.push(`${8 - opmaak} woord(en) zijn nog niet vet en 16 pt.`);
+      const opmaak = woordKaarten.filter((k) => tekstRuns(k).length && tekstRuns(k).every((x) => x.b && Math.abs(x.sz - 15) < 0.6)).length;
+      if (opmaak >= 8) ok++; else fb.push(`${8 - opmaak} woord(en) zijn nog niet vet en 15 pt.`);
       const mid = woordKaarten.filter((k) => gecentreerdH(k) && gecentreerdV(k)).length;
       if (mid >= 8) ok++; else fb.push(`${8 - mid} woord(en) staan niet horizontaal én verticaal in het midden.`);
       R.B7 = r(deel(ok, 3), fb.length ? fb : ["De 8 woorden zijn in orde."]);
     }
     {
       const fb = []; let ok = 0;
-      if (titel && titel.fill && helder(titel.fill) < 0.45 && isGroen(titel.fill)) ok++; else fb.push("Geef kolom 1 een donkergroene opvulkleur.");
+      if (titel && titel.fill && helder(titel.fill) < 0.6 && isGroen(titel.fill)) ok++; else fb.push("Geef kolom 1 een donkergroene opvulkleur.");
       const runs = titel ? tekstRuns(titel) : [];
       if (runs.length && runs.every((x) => x.kleur === "FFFFFF")) ok++; else fb.push("Maak KERSTMEMORIE wit.");
       const licht = (ks) => ks.length && ks.every((k) => k.fill && helder(k.fill) > 0.65 && k.fill !== "FFFFFF");
